@@ -39,9 +39,9 @@ def run(pw, browser, profile, url, full):
     page = browser.new_page(**pw.devices[device])
     portrait = page.viewport_size
     page.set_default_timeout(7500)
-    errors = []
-    page.on("pageerror", lambda e: errors.append(str(e)))
-    page.on("console", lambda m: errors.append(m.text) if m.type == "error" else None)
+    errors = set()
+    page.on("pageerror", lambda e: errors.add(str(e)))
+    page.on("console", lambda m: errors.add(m.text) if m.type == "error" else None)
     # Observe the actual Web Audio buffer sources, leaving sound generation intact.
     page.add_init_script("""{
       window.played = 0;
@@ -125,6 +125,52 @@ def run(pw, browser, profile, url, full):
         actual = find(cells + '[aria-pressed="true"]').evaluate_all("els=>els.map(el=>el.dataset.cell)")
         assert sorted(actual) == sorted(expected), (actual, expected)
 
+    def chord_labels(badges):
+        def labels(attribute):
+            return find(f"#neck [data-string-{attribute}]").evaluate_all("""(nodes, attr) =>
+                nodes.filter(n => n.getBoundingClientRect().width > 0)
+                  .map(n => [n.getAttribute(attr), n.textContent.trim()]).sort()
+            """, "data-string-" + attribute)
+        names = [[str(i), name] for i, name in enumerate("EBGDAE", 1)]
+        assert labels("name") == names, labels("name")
+        assert labels("badge") == badges, labels("badge")
+
+    def player_labels(playing=False, chinese=False):
+        captions, steps = page.evaluate("""() => {
+            const el = id => document.getElementById(id);
+            return [
+                ['play','handPlay'].map(id => el(id).innerText.trim()),
+                ['prev','next','handPrev','handNext'].map(id => el(id).getAttribute('aria-label'))
+            ];
+        }""")
+        if chinese:
+            assert captions == ["跟弹练习", "观看手型"], captions
+            assert all(any('\u4e00' <= ch <= '\u9fff' for ch in s) for s in captions + steps)
+        else:
+            expected = ["Pause", "Pause"] if playing else ["Play along", "Watch hands"]
+            assert captions == expected, captions
+        assert all(steps) and len(set(steps)) == 4, steps
+
+    def check_tempo():
+        slider = find("#speed")
+        def tempo(expected):
+            assert int(slider.input_value()) == expected
+            assert find("#bpm").inner_text().strip() == f"{expected} BPM"
+
+        tempo(60)
+        tap("#slower")
+        tempo(55)
+        tap("#faster")
+        tempo(60)
+        box = slider.bounding_box()
+        assert box["height"] >= 36
+        for x, limit, control in [(2, 30, "#slower"), (box["width"]-2, 120, "#faster")]:
+            slider.tap(position={"x": x, "y": box["height"] / 2})
+            tempo(limit)
+            if find(control).is_enabled():
+                tap(control)
+                tempo(limit)
+
     def press(key, expected_focus):
         page.keyboard.press(key)
         assert page.evaluate("document.activeElement?.dataset.cell") == expected_focus, key
@@ -158,14 +204,20 @@ def run(pw, browser, profile, url, full):
         value = opacity.input_value()
         assert 20 < int(value) < 100
         assertion("handSamples().every((value,i) => value !== solid[i])")
+        # Both canvases must actually animate during playback.
+        page.evaluate("window.resting = handSamples()")
+        tap("#handPlay")
+        assertion("handSamples().every((value,i) => value !== resting[i])")
+        tap("#handPlay")
         page.reload()
         assert opacity.input_value() == value
         opacity.tap(position={"x": box["width"] - 3, "y": box["height"] / 2})
         assert opacity.input_value() == "100"
         tap("#handPlay")
+        player_labels(playing=True)
         assertion("document.querySelector('#handCount').textContent==='2 / 16'")
         tap("#handPlay")
-        assert find("#play").get_attribute("aria-label") == "Play"
+        player_labels()
         # A second beat can pass while WebKit dispatches the pause tap.
         assert find("#handCount").inner_text()==find("#count").inner_text()
         tap('#sequence [data-index="1"]')
@@ -180,6 +232,7 @@ def run(pw, browser, profile, url, full):
         assert find("#handCount").text_content() == "1 / 8"
         fits()
         tap("#zh")
+        player_labels(chinese=True)
         assert "手" in find("#opacityLabel").inner_text()
         tap("#handRiff")
         active_cells("53")
@@ -190,6 +243,7 @@ def run(pw, browser, profile, url, full):
         goto()
         print(device, browser.version, page.viewport_size, flush=True)
         assert find("#title").inner_text() == "Open strings"
+        player_labels()
         fits()
         tap("#guide")
         assert page.evaluate("window.touched")
@@ -225,11 +279,9 @@ def run(pw, browser, profile, url, full):
         assert page.evaluate('window.played') >= 4
         tap("#tick")
         tap("#loop")
-        slider = find("#speed").bounding_box()
-        assert slider["height"] >= 36
-        page.touchscreen.tap(slider['x']+slider['width']-4,slider['y']+slider['height']/2)
-        assert int(find("#speed").input_value()) >= 110
+        check_tempo()
         tap("#play")
+        player_labels(playing=True)
         assertion("document.querySelector('#count').textContent==='6 / 6'")
         assertion("document.querySelector('#count').textContent==='1 / 6'")
         tap("#play")
@@ -242,61 +294,66 @@ def run(pw, browser, profile, url, full):
         assertion("document.querySelector('#title').textContent==='Open chords'")
         check_grid()
         active_cells("60", "52", "42", "30", "20", "10")  # Em
+        chord_labels([["1", "0"], ["2", "0"], ["3", "0"], ["6", "0"]])
         check_demo()
         tap("#handNext")
         active_cells("50", "42", "32", "21", "10")  # Am skips string 6
+        chord_labels([["1", "0"], ["5", "0"], ["6", "×"]])
         check_demo()
         print('Passed 2D fretboard geometry, keyboard focus and chord selection', flush=True)
 
         tap("#menu")
+        assert find("[data-quiz]").count() == 0
         assert find("#content .chapter").count()==6
         assert find("#content [data-lesson]").count()==33
-        chapter_ids = find("#content .chapter").evaluate_all("""els=>els.map(el=>Array.from(el.querySelectorAll('[data-lesson]'),b=>b.dataset.lesson))""")
+        chapter_sizes = find("#content .chapter").evaluate_all("""chapters =>
+            chapters.map(c => c.querySelectorAll('[data-lesson]').length)""")
         tap("#close")
-        for number,ids in enumerate(chapter_ids):
-            for j in (range(len(ids)) if full else [len(ids)-1]):
-                tap("#menu")
+        # Use real touch in every chapter and song group. For the remaining
+        # --full entries, invoke the same UI handlers without WebKit's tap delay.
+        def activate(target, touch):
+            button = find(target) if isinstance(target, str) else target
+            if touch:
+                button.tap()
+            else:
+                button.evaluate("el => el.click()")
+
+        def exercise(button, title, touch):
+            activate(button, touch)
+            assert find("#title").inner_text() == title, (title, page.title())
+            fits()
+            activate("#next", touch)
+            check_demo()
+            activate("#prev", touch)
+            activate("#tab", touch)
+            assert find(".score").count() >= 1
+            if find("#staff").is_visible():
+                activate("#staff", touch)
+                assert find(".score svg g").count() > 0
+            activate("#names", touch)
+
+        for number, size in enumerate(chapter_sizes):
+            for j in (range(size) if full else [size - 1]):
+                touch = j == size - 1
+                activate("#menu", touch)
                 chapter = find("#content .chapter").nth(number)
                 if chapter.get_attribute("open") is None:
-                    chapter.locator("summary").tap()
-                button=chapter.locator("[data-lesson]").nth(j)
-                title=button.evaluate("el=>el.lastChild.textContent")
-                button.tap()
-                assert find("#title").inner_text()==title, (title,page.title())
-                fits()
-                tap("#next")
-                check_demo()
-                tap("#prev")
-                if full:
-                    tap("#tab")
-                    assert find(".score").count()>=1
-                    if find("#staff").is_visible():
-                        tap("#staff")
-                        assert find(".score svg g").count()>0
-                    tap("#names")
+                    activate(chapter.locator("summary"), touch)
+                button = chapter.locator("[data-lesson]").nth(j)
+                exercise(button, button.evaluate("el => el.lastChild.textContent"), touch)
         print('Passed chapter selection and practice', flush=True)
         tap("#browse")
-        assert find("#content .track").count()==17
-        assert find("#content .tracktext strong").all_inner_texts().count("Sweet Dreams")==1
+        assert find("#content .track").count() == 17
+        assert find("#content .tracktext strong").all_inner_texts().count("Sweet Dreams") == 1
         tap("#close")
-        for group,total in [('riff',5),('strum',6),('melody',6)]:
+        for group, total in [('riff', 5), ('strum', 6), ('melody', 6)]:
             for j in (range(total) if full else [1]):
-                tap("#browse")
-                tap('[data-filter="'+group+'"]')
-                assert find("#content .track").count()==total
-                track=find("#content .track").nth(j)
-                title=track.locator("strong").inner_text()
-                track.tap()
-                assert find("#title").inner_text()==title
-                fits()
-                tap("#next")
-                fits()
-                tap("#tab")
-                assert find(".score").count() >= 1
-                if group!='strum':
-                    tap("#staff")
-                    assert find(".score svg g").count()>0
-                tap("#names")
+                touch = j == 1
+                activate("#browse", touch)
+                activate(f'[data-filter="{group}"]', touch)
+                assert find("#content .track").count() == total
+                track = find("#content .track").nth(j)
+                exercise(track, track.locator("strong").inner_text(), touch)
         print('Passed songbook filters and songs', flush=True)
         goto("#sweet-dreams")
         assertion("document.getElementById('title').textContent==='Sweet Dreams'")
@@ -339,21 +396,16 @@ def run(pw, browser, profile, url, full):
                 assert find('#panel').evaluate('el=>el.scrollWidth<=el.clientWidth+1')
                 tap('#close')
         page.set_viewport_size(portrait)
-        tap("#menu")
-        tap("#content [data-quiz]")
-        for _ in range(5):
-            for answer in "CDEFGAB":
-                tap('[data-answer="'+answer+'"]')
-                if find('#continue').is_enabled():
-                    break
-            tap("#continue")
-        assert "首次答对" in find("#question").inner_text()
-        tap('#close')
         tap('#en')
+        goto('#jingle-bells')
+        assertion("document.querySelector('#title').textContent==='Jingle Bells'")
+        tap("#advance")
+        assert find("#panel").is_visible() and find("#content .track").count() == 17
+        tap("#close")
         goto('#seven-nation-army')
         assertion("document.querySelector('#title').textContent==='Seven Nation Army'")
         assert not errors, errors
-        print('PASS',device,'portrait, landscape, quiz, deep links and JS errors',flush=True)
+        print('PASS',device,'portrait, landscape, songbook navigation and deep links',flush=True)
     except Exception:
         print('FAILED',page.url,page.title(),errors,flush=True)
         page.screenshot(path=f'/tmp/{profile}-failure.png')

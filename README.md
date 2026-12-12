@@ -19,11 +19,13 @@ An English and Simplified Chinese practice page for standard-tuned acoustic guit
 
 Start on the open strings and play one note at a time. Tap a fret or a note to hear it, or use the arrow keys on the neck and press Enter. Switch between note names, tablature and staff notation. Chord exercises show chord names and tab.
 
-Set 30–120 BPM, turn on the metronome and loop a short exercise. Each click marks a quarter note. On mobile, longer sequences follow the current line. Use the line arrows to jump to a section or choose **Show all lines**.
+Choose **Play along** under the fretboard or **Watch hands** in the 3D view. Both controls play the same exercise. Use either pair of arrows to step through it. String names stay visible on the left. **0** means play the string open and **×** means skip it.
 
-Try the five-question quiz. It prioritizes missed positions in the next round. The browser saves your last exercise, language, line view and missed positions locally. You can also bookmark the link to a specific exercise.
+Use **−5** and **+5** beside the slider to set the tempo from 30 to 120 BPM. Changes take effect on the next note or chord. Turn on the metronome for one click per quarter note. On mobile, longer sequences follow the current line. Use the line arrows to jump to a section or choose **Show all lines**. The browser saves the exercise, language and line view on this device.
 
-从六根空弦开始，在音名、六线谱和五线谱之间切换。调慢速度，打开节拍器和循环播放。手机上默认跟随当前行，可用箭头换行，或选择「显示全部」。认音小测每轮五题，下一轮优先复习答错的位置。语言、课程、跟行设置及错题保存在本机浏览器中。
+从六根空弦开始，在音名、六线谱和五线谱之间切换。点击指板下方的「跟弹练习」或双手示范中的「观看手型」。两处播放进度同步，都可以用左右箭头逐步练习。指板左侧始终显示弦名，**0** 表示空弦，**×** 表示不弹。
+
+用滑块两侧的 **−5** 和 **+5** 调整速度，范围为每分钟 30 到 120 拍。新速度从下一个音或和弦开始生效。可打开节拍器和循环播放。手机上默认跟随当前行，可用箭头换行，或选择「显示全部」。语言、课程和跟行设置保存在本机浏览器中。
 
 ## Both hands · 双手示范
 
@@ -31,11 +33,11 @@ Each of the 33 lessons and 17 song arrangements has a 3D demonstration below the
 
 - Watch the guitarist from the front. Fret 1 is on the right, and string 6 is the thickest string. Follow the picking arrow.
 - Orange marks the note or strings to play. Green shows a finger to keep down. An open string needs no fretting finger.
-- Use the arrows to step through the exercise. Both players share the current note and tempo. Tap **½ speed** for slower playback or **Side** to change the angle.
+- Tap **½ speed** (½×) to slow both views. Drag either hand view or tap the rotation button to change the angle.
 - Hands start fully opaque. Move **Hand opacity** to 75% to see the strings through them. The browser remembers the setting.
 - Tap a note on the practice line to return to the guided demonstration after exploring the fretboard.
 
-全部 33 课和 17 个歌曲练习版本都在原有的二维指板和练习谱下方提供双手示范。画面朝向吉他手，第 1 品在右侧，最粗的是第 6 弦。橙色表示正在弹奏，绿色表示手指继续按住。根据箭头方向拨弦或扫弦，点击「半速」放慢播放，点击「侧面」切换视角。双手默认完全不透明。将「手部不透明度」调到 75% 即可透过手看到琴弦，浏览器会记住设置。自由试音后，点按练习谱中的音符即可回到示范。
+全部 33 课和 17 个歌曲练习版本都在原有的二维指板和练习谱下方提供双手示范。画面朝向吉他手，第 1 品在右侧，最粗的是第 6 弦。橙色表示正在弹奏，绿色表示手指继续按住。根据箭头方向拨弦或扫弦，点击「半速」放慢播放，拖动画面或点击旋转按钮切换视角。双手默认完全不透明。将「手部不透明度」调到 75% 即可透过手看到琴弦，浏览器会记住设置。自由试音后，点按练习谱中的音符即可回到示范。
 
 ## Songbook · 曲库
 
@@ -53,7 +55,7 @@ This is an independent companion to [Guitar Center Lessons, Acoustic Guitar Curr
 
 The Sweet Dreams exercises use the Marilyn Manson arrangement of the song by Annie Lennox and David A. Stewart. [Guitar reference](https://www.guitartabsexplorer.com/manson-marilyn/sweet-dreams-tab).
 
-Ideas for browser-local practice and targeted review came from [Guitar Trainer](https://github.com/ivnvxd/guitar-trainer) and [FretBoard Trainer](https://github.com/David-Yang258/FretBoard-Trainer).
+Ideas for browser-local practice came from [Guitar Trainer](https://github.com/ivnvxd/guitar-trainer) and [FretBoard Trainer](https://github.com/David-Yang258/FretBoard-Trainer).
 
 The hand geometry is adapted from [WebXR Input Profiles assets](https://github.com/immersive-web/webxr-input-profiles) 1.0.20. The MIT license is included with the model data in `index.html`. The poses illustrate beginner fingering and picking choices for these practice arrangements.
 
@@ -67,4 +69,4 @@ python tests/mobile_e2e.py --full
 python tests/mobile_e2e.py --url https://erpan219.github.io/acoustic-guitar-practice/
 ```
 
-Tests run in WebKit with iPhone 13 and iPad Pro 11 profiles. Select a single profile with `--device iphone` or `--device ipad`. Set `WEBKIT_EXECUTABLE` to use an existing WebKit installation. Checks cover touch input, non-silent Web Audio buffers, timing, the 2D fretboard, the two hand views, saved opacity, notation, filters, languages, landscape layout and the quiz. A physical device is needed to check the speaker output.
+Tests run in WebKit with iPhone 13 and iPad Pro 11 profiles. Select a single profile with `--device iphone` or `--device ipad`. Set `WEBKIT_EXECUTABLE` to use an existing WebKit installation. Checks cover touch input, non-silent Web Audio buffers, timing, the 2D fretboard, the two hand views, saved opacity, notation, filters, languages, chord labels, tempo controls, landscape layout and songbook navigation. A physical device is needed to check the speaker output.
