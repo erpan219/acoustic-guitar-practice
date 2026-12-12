@@ -76,6 +76,38 @@ def run(pw, engine, url, full):
             assert res.body() == (ROOT / "index.html").read_bytes(), "Published file differs from local build"
         find("#play svg").wait_for()
 
+    cells = "#neck polygon[data-cell]"
+
+    def check_grid():
+        # Measure the actual hit areas in viewport pixels, including SVG transforms.
+        boxes = find(cells).evaluate_all("""els=>els.map(el=>{
+            const {x,y,width,height}=el.getBoundingClientRect();
+            return [el.dataset.cell,x,y,width,height];
+        })""")
+        grid = {key: box for key, *box in boxes}
+        frets = sorted(int(key[1:]) for key in grid if key.startswith("1"))
+        assert len(frets) >= 5 and frets == list(range(len(frets))), frets
+        assert len(boxes) == len(grid) == 6 * len(frets), boxes
+        row_gap = grid["20"][1] - grid["10"][1]
+        assert row_gap > 0
+        for string in range(1, 7):
+            for fret in frets:
+                key = f"{string}{fret}"
+                x, y, width, height = grid[key]
+                assert width > 0 and height > 0, key
+                assert abs(x - grid[f"1{fret}"][0]) < .25, (key, x)
+                assert abs(y - grid["10"][1] - (string - 1) * row_gap) < .25, (key, y)
+                assert abs(height - grid["10"][3]) < .25, (key, height)
+
+    def active_cells(*expected):
+        actual = find(cells + '[aria-pressed="true"]').evaluate_all("els=>els.map(el=>el.dataset.cell)")
+        assert sorted(actual) == sorted(expected), (actual, expected)
+
+    def press(key, expected_focus):
+        page.keyboard.press(key)
+        assert page.evaluate("document.activeElement?.dataset.cell") == expected_focus, key
+        assert find(cells + '[tabindex="0"]').evaluate("el=>el.dataset.cell") == expected_focus, key
+
     try:
         goto()
         print(device, browser.version, page.viewport_size, flush=True)
@@ -90,12 +122,27 @@ def run(pw, engine, url, full):
         tap('[data-s="1"][data-f="12"]')
         assert "E5" in find("#hear").inner_text()
         tap("#close")
-        tap("#view")
-        assert find("#view").get_attribute("aria-pressed") == "false"
-        tap('[data-cell="43"]')
+        check_grid()
+        active_cells("60")
+        assert not find("#view").count()
+        find(cells + '[data-cell="10"]').focus()
+        press("ArrowRight", "11")
+        press("ArrowDown", "21")
+        press("Enter", "21")
+        active_cells("21")
+        assert find("#pitch").text_content() == "C4"
+        press("ArrowLeft", "20")
+        press("ArrowUp", "10")
+        press("Space", "10")
+        active_cells("10")
+        assert find("#pitch").text_content() == "E4"
+        tap(cells + '[data-cell="43"]')
+        active_cells("43")
         assert find("#pitch").text_content() == "F3"
         tap("#next")
+        active_cells("50")
         tap("#prev")
+        active_cells("60")
         assert find("#pitch").text_content() == "E2"
         assert page.evaluate('window.played') >= 4
         tap("#tick")
@@ -112,6 +159,14 @@ def run(pw, engine, url, full):
         tap("#tick")
         assert page.evaluate('window.played') >= 11
         print('Passed tuning, fret selection, sound, tempo, loop and pause', flush=True)
+
+        goto("#open-chords")
+        assertion("document.querySelector('#title').textContent==='Open chords'")
+        check_grid()
+        active_cells("60", "52", "42", "30", "20", "10")  # Em
+        tap("#next")
+        active_cells("50", "42", "32", "21", "10")  # Am skips string 6
+        print('Passed 2D fretboard geometry, keyboard focus and chord selection', flush=True)
 
         tap("#menu")
         assert find("#content .chapter").count()==6
@@ -186,8 +241,8 @@ def run(pw, engine, url, full):
         find('#content .track').filter(has_text='茉莉花').tap()
         page.reload()
         assert find("#title").inner_text()=="茉莉花"
-        assert find("#view").get_attribute('aria-pressed')=='false'
         assert find("#menu").inner_text()=="章节"
+        assert not find("#view").count()
         print("Passed paired chords, line tracking, Chinese and saved state",flush=True)
 
         for width,height in [(320,568),(375,667),(430,932),(844,390)]:
@@ -195,6 +250,7 @@ def run(pw, engine, url, full):
             for lang in ('en','zh'):
                 tap('#'+lang)
                 fits()
+                check_grid()
                 tap('#browse')
                 assert find('#panel').evaluate('el=>el.scrollWidth<=el.clientWidth+1')
                 tap('#close')

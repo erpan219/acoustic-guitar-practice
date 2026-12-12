@@ -21,9 +21,9 @@ Start on the open strings and play one note at a time. Tap a fret or a note to h
 
 Set 30–120 BPM, turn on the metronome and loop a short exercise. Each click marks a quarter note. On mobile, longer sequences follow the current line. Use the line arrows to jump to a section or choose **Show all lines**.
 
-Try the five-question quiz. It prioritizes missed positions in the next round. The browser saves your last exercise, language, perspective, line view and missed positions locally. You can also bookmark the link to a specific exercise.
+Try the five-question quiz. It prioritizes missed positions in the next round. The browser saves your last exercise, language, line view and missed positions locally. You can also bookmark the link to a specific exercise.
 
-从六根空弦开始，在音名、六线谱和五线谱之间切换。调慢速度，打开节拍器和循环播放。手机上默认跟随当前行，可用箭头换行，或选择「显示全部」。认音小测每轮五题，下一轮优先复习答错的位置。语言、课程、视图及错题保存在本机浏览器中。
+从六根空弦开始，在音名、六线谱和五线谱之间切换。调慢速度，打开节拍器和循环播放。手机上默认跟随当前行，可用箭头换行，或选择「显示全部」。认音小测每轮五题，下一轮优先复习答错的位置。语言、课程、跟行设置及错题保存在本机浏览器中。
 
 ## Songbook · 曲库
 
