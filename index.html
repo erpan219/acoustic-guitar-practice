@@ -83,7 +83,7 @@ h1{font:500 clamp(36px,4.2vw,57px)/1.12 var(--serif);letter-spacing:-2.2px}
 .icon:hover{background:#e9ebe2}
 .tempo{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
 .tempo output{min-width:64px;text-align:center}
-.tempo input{width:clamp(65px,9vw,135px);height:5px;accent-color:var(--forest)}
+.tempo input{width:clamp(65px,9vw,135px);height:36px;accent-color:var(--forest)}
 #loop,#tick{color:var(--soft);display:flex;align-items:center;padding:9px 12px;border-radius:10px;font-size:14px}
 #loop[aria-pressed=true],#tick[aria-pressed=true]{background:#e1eee3;color:#164b35}
 #loop:hover,#tick:hover{background:#eeefe9}
@@ -133,6 +133,112 @@ dialog::backdrop{background:#0c211e80;backdrop-filter:blur(3px)}
 @media(max-width:650px){.wrap{width:92%}.top{height:66px}.right{gap:7px}.right>button span{display:none}.right>button{width:35px;height:42px}.brand{font-size:23px;gap:5px;letter-spacing:-1px}.brand svg{width:29px}.lang button{min-width:36px;padding:3px 8px}.layout{padding-top:14px}.eyebrow{font-size:10px}h1{font-size:36px;letter-spacing:-1.3px}.round{width:35px;height:35px}.group{gap:5px}.heading{align-items:flex-start}.heading .group{margin-top:18px}#intro{font-size:14px;margin-top:8px}#stage{border-radius:16px;margin:18px 0 22px}.readout{padding:17px 14px 5px;gap:7px}.now{gap:10px}#pitch{min-width:46px;height:46px;border-radius:12px;font-size:22px;padding:0 6px}#position{font-size:15px}#hand{font-size:12px}#view{padding:0 8px;gap:4px;height:34px}#view span{display:none}.tools{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px 15px}.tempo{grid-row:2;grid-column:1/-1;gap:9px;border-top:1px solid var(--line);padding:10px 0 3px}.tempo input{flex:1;width:auto;min-width:60px}.tools>.group{justify-content:flex-end}#play{width:45px;height:45px}.player{gap:3px}.tools>.group span{display:none}#loop,#tick{padding:9px}h2{font-size:18px}#count{display:none}#mode button{padding:4px 10px}.seqrow button{min-height:65px;padding:8px 0}.seqrow b{font-size:20px}.seqrow small{font-size:11px}.seqrow{gap:5px}#sequence{gap:6px}.dialogcontent,.dialogtitle{padding:16px}.lower{align-items:flex-start;flex-direction:column-reverse}.lower button{align-self:flex-end}#grid{grid-template-columns:24px repeat(6,1fr);gap:3px}}
 @media(max-width:390px){.right{gap:0}.lang button{padding:3px 5px;min-width:31px}.brand{font-size:20px}.brand svg{width:25px}#mode button{font-size:12px;padding:4px 7px}.tools{padding:11px}.readout{padding:14px 10px 0}.now{gap:7px}#view{font-size:12px;padding:0 6px}#position{font-size:14px}#hand{font-size:11px}.right>button{width:30px}#menu{font-size:13px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.chapter{margin:2px 0}
+.chapter summary{display:flex;align-items:center;gap:10px;cursor:pointer;min-height:45px;font-size:14px;font-weight:650;list-style:none}
+.chapter summary::-webkit-details-marker{display:none}
+.chapter summary span{color:#6d8077;font-size:12px;font-variant-numeric:tabular-nums}
+.chapter summary svg{margin-left:auto}
+.chapter[open] summary svg{transform:rotate(180deg)}
+.chapter[open] summary{color:#a4411b}
+.chapter .sideitem{font-size:13px;gap:8px;min-height:40px;padding:10px}
+aside .sideitem[aria-current=true]:after{display:none}
+.book{margin-bottom:14px}
+.courseBar{display:none}
+.launch,.launch:hover{background:#e4eee5;color:#1e5441}
+.launch b{font-size:12px;background:var(--forest);color:white;min-width:23px;line-height:21px;border-radius:12px;margin-left:auto;padding:0 5px}
+#paired{font-size:14px;margin:8px 0 0;color:#ab411b;text-decoration:underline;text-underline-offset:4px}
+.filterbar{display:flex;gap:5px;flex-wrap:wrap}
+.filterbar button{font-size:14px;border-radius:20px;min-height:40px;padding:4px 15px;background:#eaece4}
+.filterbar button[aria-pressed=true]{color:white;background:var(--forest)}
+.dialogcontent .cat{margin:18px 0 7px}
+.tracks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.track{border:1px solid var(--line);border-radius:12px;background:var(--card);gap:10px;justify-content:flex-start;text-align:left;padding:12px}
+.track:hover,.track[aria-current=true]{border-color:var(--hot)}
+.tracktext{display:grid;line-height:1.35;gap:4px;font-weight:500}
+.tracktext strong{font-size:15px;font-weight:660}
+.tracktext small{font-size:12px;color:var(--soft)}
+.track>svg{margin-left:auto;color:var(--soft)}
+.cover{display:grid;place-items:center;flex:0 0 40px;height:42px;border-radius:9px;background:#eddcd0;color:#9d431d}
+.cover.strum{background:#d8e9e0;color:#255743}
+.cover.melody{background:#f9e8bc;color:#875718}
+#lines{display:flex;align-items:center;justify-content:space-between;gap:5px;font-size:13px;margin-top:8px;color:var(--soft)}
+#lines .group{gap:9px}
+#lines button{min-height:40px;min-width:40px}
+#showAll{color:#a73d15}
+#showAll span{font-weight:inherit}
+#stage{scroll-margin-top:8px}
+#pitch.wide{font-size:18px}
+.seqrow b.long{font-size:16px}
+#hand{line-height:1.4}
+label.tempo input{height:40px;touch-action:pan-y}
+#neck{overflow:hidden}
+#grid button{height:44px}
+body:has(dialog[open]){overflow:hidden}
+dialog{overscroll-behavior:contain}
+#content{padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+#question .sq{min-width:40px;min-height:42px}
+#question .simple{min-height:44px}
+#mode button{min-height:36px}
+@media(max-width:940px){
+ .courseBar{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:17px}
+ .courseBar #menu,.courseBar #browse{display:flex;gap:9px;min-height:42px;margin:0;padding:0 13px;width:auto;border:none;border-radius:12px;font-size:14px}
+ .courseBar #menu{padding-left:0;color:var(--ink)}
+ .courseBar #menu svg:last-child{margin:0}
+ .layout{padding-top:10px}
+ .chapter summary{font-size:16px;min-height:50px}
+ .chapter .sideitem{min-height:45px;font-size:15px}
+ #stage{margin-top:14px}
+ .round{min-width:40px;min-height:40px}
+ .right>button{width:40px}
+ .icon,#loop,#tick{min-width:43px;min-height:44px}
+ .tempo{padding:4px 0 0}
+ .tempo input{flex:1;min-width:60px}
+ .lang button{min-width:38px;min-height:34px}
+ #view{min-height:38px}
+ .tools{padding:10px 12px 5px;gap:6px}
+ .right>button span{display:none}
+ #intro{line-height:1.45}
+ .lower .simple{min-height:44px}
+}
+@media(max-width:650px){
+ .tracks{grid-template-columns:1fr;gap:7px}
+ .track{padding:11px 10px}
+ #musicTop{margin-bottom:9px}
+ #stage{margin-bottom:14px}
+ #lines .group{gap:6px}
+ .heading>div:first-child{min-width:0}
+ .heading .group{flex-shrink:0}
+ h1{font-size:clamp(28px,8vw,36px);text-wrap:balance;overflow-wrap:anywhere}
+ #lesson{letter-spacing:1px;font-size:10.5px;line-height:1.4}
+ .readout{min-height:72px;padding-top:11px}
+ .readout:has(#pitch.wide) #position{font-size:13px}
+ #hand{max-width:205px}
+ .filterbar{gap:4px}
+ .filterbar button{font-size:13px;min-height:40px;padding:4px 10px}
+ #pitch.wide{font-size:15px;letter-spacing:-.2px}
+ .seqrow b.long{font-size:14px}
+ .dialogtitle{padding:12px 15px}
+ #mode button{min-height:36px}
+ .right{gap:0}
+}
+@media(max-width:375px){
+ .courseBar #menu,.courseBar #browse{font-size:13px;padding:0 9px;gap:6px}
+ .courseBar #menu{padding-left:0}
+ .right>button{width:33px}
+ .lang button{min-width:31px}
+ .heading .round{min-width:36px;min-height:38px}
+ .filterbar button{font-size:12px;padding:4px 7px}
+ .dialogcontent{padding:12px}
+ .heading h1{font-size:26px}
+ #pitch.wide{font-size:13px}
+ .readout:has(#pitch.wide) #hand{font-size:10.5px}
+ #view{gap:3px;padding:0 5px}
+ .tools{padding-left:7px;padding-right:7px}
+ #grid button{font-size:14px}
+}
+
+
 </style>
 </head>
 <body>
@@ -145,9 +251,9 @@ dialog::backdrop{background:#0c211e80;backdrop-filter:blur(3px)}
 <div class="wrap layout">
 <aside><nav id="desktop"></nav></aside>
 <main>
-<button id="menu"></button>
+<div class="courseBar"><button id="menu"></button><button id="browse" class="launch" data-songs></button></div>
 <div class="between heading"><div><div class="eyebrow" id="lesson"></div><h1 id="title"></h1></div><div class="group"><button class="round" id="backLesson"></button><button class="round" id="forwardLesson"></button></div></div>
-<p id="intro"></p>
+<p id="intro"></p><button id="paired" hidden></button>
 <div id="stage">
 <div class="forest">
 <div class="readout"><div class="now"><button id="pitch"></button><div><div id="position"></div><div id="hand"></div></div></div><button id="view"></button></div>
@@ -161,7 +267,7 @@ dialog::backdrop{background:#0c211e80;backdrop-filter:blur(3px)}
 <div id="warning" role="alert" hidden></div>
 <div class="between" id="musicTop"><h2><span id="heading"></span><span id="count"></span></h2>
 <div id="mode" class="switcher"><button id="names"></button><button id="tab"></button><button id="staff"></button></div></div>
-<div id="sequence"></div><p id="formatTip"></p>
+<div id="sequence"></div><div id="lines" hidden><div class="group"><button id="beforeLine" class="round"></button><span id="lineNumber"></span><button class="round" id="afterLine"></button></div><button id="showAll"></button></div><p id="formatTip"></p>
 <div id="tip"></div>
 <div class="between lower"><small id="credit"></small><button id="advance" class="simple"></button></div>
 </main></div>
@@ -268,7 +374,8 @@ window.drawStaff = function drawStaff(steps, activeIndex, width) {
   const dx = (width - 50) / Math.max(1, steps.length);
   const letter = [0, 1, 1, 2, 2, 3, 4, 4, 5, 5, 6, 6];
   const flatSteps = new Set();
-  const result = [`<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 ${width} 104" fill="${ink}" aria-hidden="true">`];
+  // Include the top of an A-flat sign and the lowest E below three ledger lines.
+  const result = [`<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 -10 ${width} 114" fill="${ink}" aria-hidden="true">`];
   for (let line = 17; line <= 57; line += 10) {
     result.push(`<path d="M0 ${line}H${width}" stroke="#89938f" stroke-width=".9"/>`);
   }
@@ -306,11 +413,20 @@ window.drawStaff = function drawStaff(steps, activeIndex, width) {
     } else {
       const up = pos < 4;
       result.push(`<g transform="scale(${up ? '1 1' : '-1 -1'})"><path d="M4.6 -1H6V-32H4.6Z"/>`);
-      if (beats === .5) result.push(`<path transform="${up ? '' : 'translate(10.6 0) scale(-1 1)'}" d="M5-32C6-23 18-22 11-9C13-20 9-20 5-22Z"/>`);
+      if (beats === .5) {
+        // Flags extend to the right of the stem in both directions.
+        const flip = up ? '' : ' transform="translate(10.6 0) scale(-1 1)"';
+        result.push(`<path${flip} d="M5-32C6-23 18-22 11-9C13-20 9-20 5-22Z"/>`);
+      }
       result.push('</g>');
       const hole = beats >= 2 ? 'M-5.1 0a5.1 2.4 0 1 0 10.2 0a5.1 2.4 0 1 0-10.2 0' : '';
       result.push(`<path transform="rotate(-24)" fill-rule="evenodd" d="M-6.2 0a6.2 4.4 0 1 0 12.4 0a6.2 4.4 0 1 0-12.4 0${hole}"/>`);
+      // Augmentation dots sit in the space just above a line note.
+      if (beats === 1.5 || beats === 3 || beats === 3.5)
+        result.push(`<circle cx="10.5" cy="${pos % 2 === 0 ? -5 : 0}" r="1.75"/>`);
     }
+    if (beats === 3.5)
+      result.push(`<circle cx="14.5" cy="${pos % 2 === 0 ? -5 : 0}" r="1.75"/>`);
     result.push('</g>');
   });
   return result.join('') + '</svg>';
@@ -422,6 +538,426 @@ const svgPaths={
 };
 function icon(n,size=20){return `<svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="${['play','pause','next','prev'].includes(n)?'currentColor':'none'}"><path d="${svgPaths[n]}"/></svg>`}
 
+const riffs=[
+  {
+    title:['Seven Nation Army','Seven Nation Army'],
+    artist:'The White Stripes', bpm:65,
+    intro:['Start on string 4, fret 2. Play two E notes, then open G. This version simplifies the rhythm.','从第 4 弦第 2 品开始。弹两次 E，再弹 G 空弦。这里简化了节奏。'],
+    tip:['Hold the first E for a beat and a half. Keep your middle finger in place while you pick the open G.','第一个 E 保持一拍半。拨 G 空弦时，中指留在第 4 弦第 2 品。'],
+    steps:[
+      note(4,2,1.5),note(4,2,.5),note(3,0,1),note(4,2,.5),note(4,0,.5),
+      note(5,3,2),note(5,2,2)
+    ]
+  },{
+    title:['Smoke on the Water','Smoke on the Water'],
+    artist:'Deep Purple', bpm:65,
+    intro:['Play the top line of the riff on strings 3 and 2. Start each of the first three groups with open G.','用第 3、2 弦弹这段乐句的高音声部。前三组都从 G 空弦开始。'],
+    tip:['For the quick D♭ to C, press frets 1 and 2 on string 2. Lift your middle finger and pick again.','从 D♭ 快速转到 C 时，先用食指和中指按住第 2 弦第 1、2 品。抬起中指，再拨一次弦。'],
+    steps:[
+      note(3,0,1),note(3,3,1),note(2,1,1.5),
+      note(3,0,1),note(3,3,1),note(2,2,.5),note(2,1,2),
+      note(3,0,1),note(3,3,1),note(2,1,1.5),
+      note(3,3,1),note(3,0,3.5)
+    ]
+  },{
+    title:['Come As You Are','Come As You Are'],
+    artist:'Nirvana', bpm:55,
+    intro:['Use the two thickest strings. Standard tuning puts this opening a whole step above the recording.','只用最粗的两根弦。用标准调弦弹这段前奏，比原曲高一个全音。'],
+    tip:['Keep your middle finger on string 6, fret 2 while you alternate with the open A string.','第 6 弦第 2 品和 A 空弦交替时，中指一直按住第 6 弦。'],
+    steps:[
+      note(6,0,.5),note(6,0,.5),note(6,1,.5),note(6,2,1),
+      note(5,0,.5),note(6,2,.5),note(5,0,.5),
+      note(6,2,.5),note(6,2,.5),note(6,1,.5),note(6,0,.5),
+      note(5,2,.5),note(6,0,.5),note(6,0,1)
+    ]
+  },{
+    title:['Sunshine of Your Love','Sunshine of Your Love'],
+    artist:'Cream', bpm:60,
+    intro:['Play the opening as single notes. Pick D twice on string 2 at fret 3, then play C and return to D.','用单音弹前奏。在第 2 弦第 3 品弹两次 D，再弹 C，回到 D。'],
+    tip:['On string 3, walk down from fret 2 to fret 1 to open. Lift your middle finger first, then your index.','在第 3 弦上从第 2 品弹到第 1 品，再弹空弦。先抬中指，再抬食指。'],
+    steps:[
+      note(2,3,.5),note(2,3,.5),note(2,1,.5),note(2,3,1),
+      note(3,2,1),note(3,1,1),note(3,0,1),
+      note(4,0,.5),note(4,3,1),note(4,0,1)
+    ]
+  }
+];
+Object.assign(chords,{
+  Fmaj7:['xx3210','003210'],
+  'D6/9/F#':['200200','200300']
+});
+
+const strums=[
+  {
+    title:['Stand by Me','Stand by Me'],
+    artist:'Ben E. King',
+    intro:['Play in G for practice. Strum once per bar and count four beats. To match the recording in A, put a capo on fret 2 and use the same shapes.','先用 G 调练习，每小节下扫一次，数满四拍。想跟 A 调原曲合奏，把变调夹夹在第 2 品，沿用相同的指型。'],
+    tip:['Give G and Em two bars each. C and D get just one bar each before you return to G for two bars.','G 和 Em 各弹两小节，C 和 D 各弹一小节，最后回到 G 再弹两小节。'],
+    bpm:60,
+    steps:[
+      chord('G','down',4),chord('G','down',4),chord('Em','down',4),chord('Em','down',4),
+      chord('C','down',4),chord('D','down',4),chord('G','down',4),chord('G','down',4)
+    ]
+  },{
+    title:['Knockin’ on Heaven’s Door','敲响天堂之门'],
+    artist:'Bob Dylan',
+    intro:['Play G on beat 1 and D on beat 3. Hold Am for the next four beats. Repeat the first bar, then finish on C.','第 1 拍扫 G，第 3 拍扫 D，接着让 Am 响四拍。再弹一次 G 和 D，这次用 C 收尾。'],
+    tip:['Change where you start each downstroke. Start G on string 6, D on string 4 and both Am and C on string 5.','留意下扫的起点。G 从第 6 弦开始，D 从第 4 弦开始，Am 和 C 都从第 5 弦开始。'],
+    bpm:60,
+    steps:[
+      chord('G','down',2),chord('D','down',2),chord('Am','down',4),
+      chord('G','down',2),chord('D','down',2),chord('C','down',4)
+    ]
+  },{
+    title:['Let It Be','顺其自然'],
+    artist:'The Beatles',
+    intro:['Try this four-bar verse phrase in C. Strum on beats 1 and 3. Use Fmaj7 in place of F to avoid a barre.','用 C 调练习这四小节主歌，每小节在第 1 拍和第 3 拍下扫。用 Fmaj7 代替 F，就不用横按。'],
+    tip:['For Fmaj7, start on string 4 and let the thin E ring open. Keep your index finger on string 2, fret 1 as you move to C.','弹 Fmaj7 时从第 4 弦开始下扫，让最细的 E 弦空弦发声。换到 C 时，食指留在第 2 弦第 1 品。'],
+    bpm:60,
+    steps:[
+      chord('C','down',2),chord('G','down',2),chord('Am','down',2),chord('Fmaj7','down',2),
+      chord('C','down',2),chord('G','down',2),chord('Fmaj7','down',2),chord('C','down',2)
+    ]
+  },{
+    title:['Zombie','Zombie'],
+    artist:'The Cranberries',
+    intro:['Play the simplified four-chord loop. Strum Em, C, G and D once each, letting every chord ring for four beats.','练习简化的四和弦循环。依次下扫 Em、C、G 和 D，每个和弦响四拍。'],
+    tip:['To change from Em to C, move your middle finger from string 5 to string 4 at fret 2. Start the C strum on string 5.','从 Em 换到 C 时，中指从第 5 弦移到第 4 弦，仍按第 2 品。弹 C 时从第 5 弦开始下扫。'],
+    bpm:60,
+    steps:[chord('Em','down',4),chord('C','down',4),chord('G','down',4),chord('D','down',4)]
+  },{
+    title:['A Horse with No Name','无名之马'],
+    artist:'America',
+    intro:['Alternate two shapes, one bar each. Strum all six strings on beat 1, then let them ring as you count 2, 3, 4.','两个指型交替弹，每个指型一小节。第 1 拍下扫全部六根弦，数第 2、3、4 拍时让琴弦继续发声。'],
+    tip:['Stay at fret 2. For Em, put your middle and ring fingers on strings 5 and 4. Spread them to strings 6 and 3 for D6/9/F#.','两指都留在第 2 品。弹 Em 时中指按第 5 弦，无名指按第 4 弦。换到 D6/9/F# 时两指分开，分别按第 6 弦和第 3 弦。'],
+    bpm:60,
+    steps:[chord('Em','down',4),chord('D6/9/F#','down',4)]
+  }
+];
+
+// Each token gives string and fret, then (optionally) the length in quarter-note beats.
+function tuneSteps(parts) {
+  return parts.flatMap(line=>line.split(' ').map(code=>{
+    const [pos,beats='1']=code.split(':');
+    return note(+pos[0],+pos[1],+beats);
+  }));
+}
+const joy='42 42 43 30 30 43 42 40 53 53 40 42';
+const starA='53 53 30 30 32 32 30:2 43 43 42 42 40 40 53:2';
+const starB='30 30 43 43 42 42 40:2';
+const bells='42 42 42:2 42 42 42:2 42 30 53:1.5 40:0.5 42:4';
+const melodies=[
+  {
+    title:['Ode to Joy','欢乐颂'],artist:['Beethoven','贝多芬'],bpm:65,
+    intro:['Start on E, string 4 at fret 2. Use three nearby strings to play the opening eight bars.','从第 4 弦第 2 品的 E 开始，用相邻的三根弦弹奏开头八小节。'],
+    tip:['The second phrase ends on C instead of D. Hold the dotted note for one and a half beats before the quick last pair.','第二句落在 C，第一句落在 D。附点音保持一拍半，接着弹半拍的短音，再落到长音。'],
+    steps:tuneSteps([joy,'42:1.5 40:0.5 40:2',joy,'40:1.5 53:0.5 53:2'])
+  },{
+    title:['Happy Birthday','生日快乐'],artist:['Traditional melody','传统曲调'],bpm:65,
+    intro:['Play the birthday tune in C. Count in threes and play two quick open G notes on beat three.','用 C 调弹生日歌。每小节数三拍，从第三拍开始，快速弹两次 G 空弦。'],
+    tip:['Each line starts with a pair of quick notes. Line three jumps from open G to a higher G on string 1, fret 3.','每句都从两个短音开始。第三句从 G 空弦跳到第 1 弦第 3 品的高音 G。'],
+    steps:tuneSteps(['30:0.5 30:0.5 32 30 21 20:2','30:0.5 30:0.5 32 30 23 21:2',
+                     '30:0.5 30:0.5 13 10 21 20 32','11:0.5 11:0.5 10 21 23 21:2'])
+  },{
+    title:['Jasmine Flower','茉莉花'],artist:['Chinese folk song','江苏民歌'],bpm:55,
+    intro:['Pick a short opening phrase of this Jiangsu folk melody in C, with a simplified rhythm.','用 C 调弹奏江苏民歌《茉莉花》的开头乐句，节奏已简化。'],
+    tip:['Keep your middle finger close to fret 2. Move from E on string 4 to A on string 3 using the same finger.','中指靠近第 2 品。第 4 弦的 E 和第 3 弦的 A 都可以用中指来按。'],
+    steps:tuneSteps(['42:0.5 42:0.5 30:0.5 32:0.5 21:0.5 21:0.5 32:0.5 30:0.5','30:1.5 32:0.5 30:2'])
+  },{
+    title:['Twinkle, Twinkle, Little Star','小星星'],artist:['Traditional melody','传统曲调'],bpm:70,
+    intro:['Play six short phrases in C. Pick each repeated note separately and hold the last note of each phrase for two beats.','用 C 调弹六个小乐句。重复的音要逐个拨响，每句的最后一个音保持两拍。'],
+    tip:['Practice the jump from C on string 5 to open G on string 3. Skip string 4 without letting it ring.','练习从第 5 弦的 C 跳到第 3 弦的空弦 G，越过第 4 弦时不要碰响它。'],
+    steps:tuneSteps([starA,starB,starB,starA])
+  },{
+    title:['Amazing Grace','奇异恩典'],artist:['Traditional melody','传统曲调'],bpm:55,
+    intro:['Count in threes for this opening in G. Play the first D on beat three, then let G ring for two beats.','这段开头是 G 调，每小节三拍。第三拍弹第一个 D，接着弹 G 并保持两拍。'],
+    tip:['You can play most of this tune on open strings. Listen to the jump from A to the high D near the end.','这段大部分音可以用空弦弹。留意结尾附近从 A 跳到高音 D 的旋律。'],
+    steps:tuneSteps(['40 30:2 20:0.5 30:0.5 20:2 32 30:2 42 40:2','40 30:2 20:0.5 30:0.5 20:2 32 23:3 23:2'])
+  },{
+    title:['Jingle Bells','铃儿响叮当'],artist:['James Lord Pierpont','詹姆斯·洛德·皮尔庞特'],bpm:70,
+    intro:['Start the chorus on E, string 4 at fret 2. Let the longer notes ring while you count the beat.','副歌从第 4 弦第 2 品的 E 开始。弹长音时继续数拍，让琴弦自然振动。'],
+    tip:['The two halves start the same way. Listen for the different endings, first on G and then on C.','前后两部分的开头相同，注意不同的结尾。第一次落到 G，第二次落到 C。'],
+    steps:tuneSteps([bells,'43 43 43:1.5 43:0.5 43 42 42 42:0.5 42:0.5 42 40 40 42 40:2 30:2',
+                     bells,'43 43 43:1.5 43:0.5 43 42 42 42:0.5 42:0.5 30 30 43 40 53:4'])
+  }
+];
+
+const changes=[
+  {
+    title:['Em to E','Em 换到 E'],
+    intro:['Switch every four beats. Listen for the one note that changes as Em becomes E major.','每四拍换一次和弦。听听从 Em 换到 E 大三和弦时，哪个音变了。'],
+    tip:['Keep your middle and ring fingers in place. Press string 3 at fret 1 with your index finger for E. Lift it for Em.','中指和无名指保持不动。弹 E 时用食指按第 3 弦第 1 品，弹 Em 时抬起食指。'],
+    bpm:60,
+    steps:[chord('Em','down',4),chord('E','down',4),chord('Em','down',4),chord('E','down',4)]
+  },{
+    title:['Am to C','Am 换到 C'],
+    intro:['Move just your ring finger. Start with four beats per chord, then change every two beats.','只移动无名指。先让每个和弦响四拍，再改成每两拍换一次。'],
+    tip:['Leave your index and middle fingers down. Move your ring finger from string 3, fret 2 to string 5, fret 3. Check that string 3 rings open for C.','食指和中指按住不动。无名指从第 3 弦第 2 品移到第 5 弦第 3 品。弹 C 时，听听第 3 弦空弦是否清晰。'],
+    bpm:55,
+    steps:[
+      chord('Am','down',4),chord('C','down',4),
+      chord('Am','down',2),chord('C','down',2),chord('Am','down',2),chord('C','down',2)
+    ]
+  },{
+    title:['C to Fmaj7','C 换到 Fmaj7'],
+    intro:['Keep your index finger on string 2, fret 1. Practice landing the other two fingers together.','食指留在第 2 弦第 1 品。练习让另外两根手指同时落下。'],
+    tip:['For Fmaj7, move your middle finger from string 4 to 3 and your ring finger from 5 to 4. Stay on the same frets. Play strings 4 through 1.','换到 Fmaj7 时，中指从第 4 弦移到第 3 弦，无名指从第 5 弦移到第 4 弦。品位不变，只弹第 4 弦到第 1 弦。'],
+    bpm:55,
+    steps:[
+      chord('C','down',4),chord('Fmaj7','down',4),
+      chord('C','down',2),chord('Fmaj7','down',2),chord('C','down',2),chord('Fmaj7','down',2)
+    ]
+  },{
+    title:['C to G7','C 换到 G7'],
+    intro:['All three fingers change strings. Practice the move once in silence, then play C and G7 for four beats each.','三根手指都要换弦。先不出声地换一次指型，再弹 C 和 G7，每个和弦四拍。'],
+    tip:['To form G7, move your index finger to string 1, your middle finger to string 5 and your ring finger to string 6. Each finger stays at its original fret.','换到 G7 时，食指移到第 1 弦，中指移到第 5 弦，无名指移到第 6 弦。每根手指都留在原来的品位。'],
+    bpm:50,
+    steps:[chord('C','down',4),chord('G7','down',4),chord('C','down',4),chord('G7','down',4)]
+  },{
+    title:['Four chords in C','C 大调四和弦'],
+    intro:['Play C, Am, Fmaj7 and G7 twice. Give each chord four beats. On beat 4, look ahead to the next shape.','按 C、Am、Fmaj7、G7 的顺序弹两遍，每个和弦四拍。数到第 4 拍时，先看下一个指型。'],
+    tip:['Leave your index finger on string 2 through the first three chords. Move it to string 1 for G7 and back to string 2 for C. Keep it at fret 1.','前三个和弦的食指都按在第 2 弦。弹 G7 时移到第 1 弦，回到 C 时再移回第 2 弦。食指始终按第 1 品。'],
+    bpm:60,
+    steps:[
+      chord('C','down',4),chord('Am','down',4),chord('Fmaj7','down',4),chord('G7','down',4),
+      chord('C','down',4),chord('Am','down',4),chord('Fmaj7','down',4),chord('G7','down',4)
+    ]
+  }
+];
+// A single picked note keeps the fretting finger from the full chord shape.
+function pluck(name, stringNumber, beats) {
+  const position = chord(name).positions.find(([s]) => s === stringNumber);
+  const n = note(stringNumber, position[1], beats);
+  n.positions = [position];
+  return n;
+}
+function pickBar(name, strings, beats = 1) {
+  return strings.map(s => pluck(name, s, beats));
+}
+
+const picking = [
+  {
+    title:['Alternating bass','交替低音'],
+    intro:['Hold G and use just your picking thumb. Play strings 6, 4, 6, 4. Change to C and play 5, 4, 5, 4.','按住 G 和弦，只用右手拇指依次拨第 6、4、6、4 弦。换到 C 和弦，再拨第 5、4、5、4 弦。'],
+    tip:['Play one note per click. String 4 stays on beats 2 and 4 even when the chord changes.','每听到一下节拍器就拨一个音。换和弦后，第 2 拍和第 4 拍仍然拨第 4 弦。'],
+    bpm:60,
+    steps:[...pickBar('G',[6,4,6,4]), ...pickBar('C',[5,4,5,4])]
+  },{
+    title:['Four-finger roll','四指顺拨'],
+    intro:['Hold Am and pick strings 5, 3, 2, 1 with thumb, index, middle and ring in that order. Repeat on C.','按住 Am 和弦，右手拇指、食指、中指、无名指依次拨第 5、3、2、1 弦。换到 C 和弦再弹一遍。'],
+    tip:['Let the notes ring together. To change from Am to C, move only your fretting ring finger to string 5, fret 3.','让弹过的音继续响。从 Am 换到 C 时，只需把左手无名指移到第 5 弦第 3 品。'],
+    bpm:65,
+    steps:[...pickBar('Am',[5,3,2,1]), ...pickBar('C',[5,3,2,1])]
+  },{
+    title:['Reverse roll','反向拨弦'],
+    intro:['Hold Dm. Pick string 4 with your thumb, then play 1, 2, 3 with ring, middle and index. Play two groups per bar.','按住 Dm 和弦。右手拇指先拨第 4 弦，再用无名指、中指、食指依次拨第 1、2、3 弦。每小节弹两组。'],
+    tip:['Count “1 & 2 & 3 & 4 &”. Your thumb plays on 1 and 3. Keep your hand still as the fingers take turns.','数“一和二和三和四和”，拇指在第 1、3 拍拨弦。手掌放松，轮流动手指。'],
+    bpm:45,
+    steps:pickBar('Dm',[4,1,2,3,4,1,2,3],.5)
+  },{
+    title:['Waltz in three','三拍子圆舞曲'],
+    intro:['Count “1 & 2 & 3 &” for each chord. Start Em on string 6 and Am on string 5. Follow each bass note with strings 3, 2, 1, 2, 3.','每个和弦数“一和二和三和”。Em 从第 6 弦开始，Am 从第 5 弦开始。每个低音后面依次拨第 3、2、1、2、3 弦。'],
+    tip:['Give the thumb a gentle accent on beat 1. Let index, middle, ring, middle and index play the five lighter notes.','第 1 拍用右手拇指稍微弹重一点。后面五个音用食指、中指、无名指、中指、食指依次轻拨。'],
+    bpm:50,
+    steps:[...pickBar('Em',[6,3,2,1,2,3],.5), ...pickBar('Am',[5,3,2,1,2,3],.5)]
+  },{
+    title:['Between the beats','拍间加音'],
+    intro:['Bring back the alternating bass on G and C. Play a bass note on each click and add strings 3, 2, 1, 2 on the four “&” counts.','回到 G 和 C 的交替低音。每拍用右手拇指弹一个低音，在四个“和”上依次加弹第 3、2、1、2 弦。'],
+    tip:['Keep your thumb steady as you add index, middle, ring and middle between beats. Switch to C after eight notes.','右手拇指保持稳定节拍，拍与拍之间依次用食指、中指、无名指、中指拨弦。弹完八个音再换到 C 和弦。'],
+    bpm:45,
+    steps:[...pickBar('G',[6,3,4,2,6,1,4,2],.5), ...pickBar('C',[5,3,4,2,5,1,4,2],.5)]
+  }
+];
+const scales=[
+  {
+    title:['Whole and half steps','全音与半音'],bpm:60,
+    intro:['Play D–E–D, then E–F–E on string 4. Listen for the smaller jump. Try the next two groups on string 2.','在第 4 弦弹 D–E–D，再弹 E–F–E。听听哪一组的音程更小。接着在第 2 弦弹后两组。'],
+    tip:['One fret is a half step. Two frets make a whole step. Say which one you hear as you return to the first note.','相差一品是半音，相差两品是全音。每组弹回起始音时，说出刚才听到的是全音还是半音。'],
+    steps:tuneSteps(['40 42 40:2','42 43 42:2','20 21 20:2','21 23 21:2'])
+  },{
+    title:['Intervals from C','从 C 听音程'],bpm:55,
+    intro:['Start each group on C. Jump up to D, E, G or high C, then return to the starting note for two beats.','每组从 C 出发，分别向上弹到 D、E、G 和高音 C，再回到起始音，保持两拍。'],
+    tip:['Hum the upper note before picking it. The jumps are a major second, a major third, a perfect fifth and an octave.','先哼出高音，再拨弦核对。这四个音程依次是大二度、大三度、纯五度和八度。'],
+    steps:tuneSteps(['53 40 53:2','53 42 53:2','53 30 53:2','53 21 53:2'])
+  },{
+    title:['A natural minor','A 自然小调音阶'],bpm:65,
+    intro:['Use the notes of C major. Begin on open A, climb to A on string 3, fret 2, then come back down.','用 C 大调的七个音，从 A 空弦开始，向上弹到第 3 弦第 2 品的 A，再往回弹。'],
+    tip:['Hum A as the last note rings. Try ending on C instead and listen for how the ending changes.','最后一个音响起时跟着哼 A。再试着用 C 收尾，听听结尾的感觉有什么变化。'],
+    steps:tuneSteps(['50 52 53 40 42 43 30 32','30 43 42 40 53 52 50:2'])
+  },{
+    title:['A minor pentatonic','A 小调五声音阶'],bpm:65,
+    intro:['Leave B and F out of A natural minor. Say the five note names as you play up and down.','从 A 自然小调音阶里去掉 B 和 F。边弹边念出这五个音的音名，先上行，再下行。'],
+    tip:['Listen for the wider jumps from A to C and E to G. Try making a short tune with A, C and D.','留意 A 到 C、E 到 G 这两处较大的跳进。试着用 A、C、D 编一句短旋律。'],
+    steps:tuneSteps(['50 53 40 42 30 32','30 42 40 53 50:2'])
+  },{
+    title:['Call and response','听一句，弹一句'],bpm:60,
+    intro:['Each four-beat phrase plays twice. Listen the first time, then play along with the repeat.','每个四拍乐句都会弹两遍。第一遍听，第二遍跟着弹。'],
+    tip:['Hold D for two beats in the first phrase. In the next phrase, play one note per beat. Then try both from memory.','第一句的 D 保持两拍。第二句每拍弹一个音。最后试着凭记忆把两句连起来弹。'],
+    steps:tuneSteps(['50 53 40:2','50 53 40:2','42 40 53 50','42 40 53 50'])
+  }
+];
+
+const accidentals={
+  title:['Between the notes','认识半音'],
+  intro:['Start with open D. Move up one fret at a time until you reach F, then come back down. Each fret adds one semitone.','从 D 空弦开始逐品上行到 F，再原路返回。每升一品，音高就升一个半音。'],
+  tip:['E♭ and D♯ are two names for the same sound here. On string 4 both are at fret 1. E and F are already just one fret apart.','这里的 E♭ 和 D♯ 是同一个音，都在第 4 弦第 1 品。E 和 F 之间也只差一品。'],
+  bpm:55,steps:tuneSteps(['40 41 42 43 43 42 41 40'])
+};
+const timing=[
+  {
+    title:['Finding the pulse','稳定节拍'],
+    intro:['Turn on the metronome. Tap your foot four times, then pluck the open G string on every click for two bars.','打开节拍器。用脚打四拍，再跟着每一拍拨响 G 空弦，弹两小节。'],
+    tip:['Play the second bar more softly. Keep exactly the same space between notes as you change the volume.','第二小节弹轻一点。改变音量时，每两个音之间的时间要保持不变。'],
+    steps:seq('30 30 30 30 30 30 30 30'),bpm:60
+  },{
+    title:['Eighth notes','八分音符'],
+    intro:['Count “1 and 2 and 3 and 4 and”. Start with one pluck per beat, then play two per beat on the same string.','数“一和二和三和四和”。先每拍拨一次，接着在同一根弦上每拍拨两次。'],
+    tip:['Keep tapping your foot on the numbers. Your pick goes down on each number and up on each “and”.','脚只在数字上打拍。拨片在数字上向下拨，在“和”上向上拨。'],
+    steps:[...seq('40 40 40 40'),...seq('40 40 40 40 40 40 40 40',.5)],bpm:55
+  },{
+    title:['Counting in three','三拍子'],
+    intro:['Count “ONE two three” four times. Play the bass note a little louder on beat one, then play two quiet G notes.','数四遍“强、弱、弱”。每小节第一拍的低音稍重，接着轻弹两次 G。'],
+    tip:['Listen for the change between C and G in the bass. Keep both high notes light and even.','留意低音 C 与 G 的交替，两个高音都弹得轻而均匀。'],
+    steps:seq('53 30 30 63 30 30 53 30 30 63 30 30'),bpm:75
+  },{
+    title:['Dotted rhythm','附点节奏'],
+    intro:['Count “1 and 2 and”. Hold D through the first three counts, then play E on the last “and”. Repeat the rhythm on F and G.','数“一和二和”。D 保持前三个半拍，最后一个“和”弹 E。再用 F 和 G 重复节奏。'],
+    tip:['Look at the staff. The dot adds half the original value, so a dotted quarter note lasts one and a half beats.','切换到五线谱。附点会增加原时值的一半，所以附点四分音符是一拍半。'],
+    steps:tuneSteps(['40:1.5 42:0.5 43:1.5 30:0.5 43:1.5 42:0.5 40:2']),bpm:50
+  }
+];
+function strokes(names,pattern){
+  return names.flatMap(name=>pattern.map(([dir,duration])=>chord(name,dir,duration)));
+}
+const strumming=[
+  {
+    title:['Four downstrokes','四次下扫'],
+    intro:['Hold Em for four steady downstrokes. Move to Am for the next four. Repeat without losing the pulse.','按 Em 均匀下扫四次，再换成 Am 下扫四次。循环练习，换和弦时保持节拍。'],
+    tip:['Let the wrist come back up without brushing the strings. Begin Em on string 6 and Am on string 5.','手腕向上回位时不要碰响琴弦。Em 从第 6 弦开始，Am 从第 5 弦开始。'],
+    steps:strokes(['Em','Am'],Array(4).fill(['down',1])),bpm:55
+  },{
+    title:['Down and up','上下交替扫弦'],
+    intro:['Hold D for one bar, then G for one bar. On every beat, sweep down and then up.','D 和 G 各弹一小节。每一拍先下扫再上扫。'],
+    tip:['Keep the pick loose and let its tip glide across the strings. On D, avoid strings 5 and 6 in both directions.','放松握拨片的手，让尖端轻轻滑过琴弦。弹 D 时上下扫都要避开第 5、6 弦。'],
+    steps:strokes(['D','G'],Array(4).fill([['down',.5],['up',.5]]).flat()),bpm:45
+  },{
+    title:['Waltz strum','圆舞曲扫弦'],
+    intro:['Give C and G two bars each in 3/4 time. Use three downstrokes per bar with a stronger first beat.','用三拍子弹 C 和 G，各两小节。每小节下扫三次，突出第一拍。'],
+    tip:['Count “ONE two three”. Brush fewer strings on beats two and three to make the strong beat stand out.','数“强、弱、弱”。第二、三拍轻扫几根弦，让第一拍更突出。'],
+    steps:strokes(['C','C','G','G'],Array(3).fill(['down',1])),bpm:70
+  },{
+    title:['The skipped beat','切分扫弦'],
+    intro:['Count “1, 2 and, and 4 and”. Keep your arm moving on beat 3 but miss the strings on that downstroke.','数“一、二和、和四和”。第三拍手臂继续下摆，但这一下不要扫到弦。'],
+    tip:['The upstroke after beat 2 rings across beat 3. Practice the pattern on Em first, then switch to G.','第二拍之后的上扫延续到第三拍。先用 Em 练熟这套节奏，再换到 G。'],
+    steps:strokes(['Em','G'],[['down',1],['down',.5],['up',1],['up',.5],['down',.5],['up',.5]]),bpm:45
+  }
+];
+function appendLessons(items){
+  return items.map(item=>lessons.push(item)-1);
+}
+const chapters=[
+  {title:['First notes','基础音符'],ids:[0,1,2,3,...appendLessons([accidentals]),4]},
+  {title:['Reading rhythm','节奏与识谱'],ids:[...appendLessons(timing.slice(0,1)),5,...appendLessons(timing.slice(1))]},
+  {title:['Chord changes','和弦转换'],ids:[6,...appendLessons(changes)]},
+  {title:['Strumming','扫弦技巧'],ids:[...appendLessons(strumming.slice(0,2)),7,...appendLessons(strumming.slice(2))]},
+  {title:['Fingerpicking','指弹入门'],ids:[8,...appendLessons(picking)]},
+  {title:['Scales & ear training','音阶与听力'],ids:appendLessons(scales)}
+];
+const course=chapters.flatMap(c=>c.ids);
+
+
+const categories={riff:['Rock riffs','摇滚乐句'],strum:['Strumming','扫弦伴奏'],melody:['Melodies','单音旋律']};
+const songGroups=[{kind:'riff',ids:[9,...appendLessons(riffs)]},
+                  {kind:'strum',ids:[10,...appendLessons(strums)]},
+                  {kind:'melody',ids:appendLessons(melodies)}];
+const songs=songGroups.flatMap(g=>g.ids);
+const songCount=songs.length-1; // Sweet Dreams is available in both arrangements.
+for(const i of [9,10])Object.assign(lessons[i],{artist:'Marilyn Manson',bpm:45});
+for(const group of songGroups)for(const id of group.ids)lessons[id].kind=group.kind;
+const order=[...course,...songs],slugs=lessons.map(l=>l.title[0].toLowerCase().replace(/['’]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/-$/,''));
+const chapterOf=id=>chapters.findIndex(c=>c.ids.includes(id));
+const artistName=l=>Array.isArray(l.artist)?t(...l.artist):l.artist;
+const songLabel=()=>t('Songbook','曲库');
+const tabLabel=()=>t('Chapters','章节');
+Object.assign(svgPaths,{
+ song:'M9 18V5l12-3v13M3 18a3 2.7 0 1 0 6 0 3 2.7 0 1 0-6 0M15 15a3 2.7 0 1 0 6 0 3 2.7 0 1 0-6 0',
+ melody:'M3 12v2M7.5 7v10M12 3v18M16.5 8v8M21 11v3',
+ strum:'M3 6Q12 1 21 6Q22 12 12 22Q2 12 3 6ZM9 10h6',
+ riff:'M13 2L4 14h7l-1 8 10-12h-8Z'
+});
+function songbook(filter='all'){
+  const choices={all:['All','全部'],...categories};
+  const tabs=Object.entries(choices).map(([kind,label])=>`<button data-filter="${kind}" aria-pressed="${kind===filter}">${t(...label)}</button>`).join('');
+  let body=`<div class="filterbar">${tabs}</div>`;
+  songGroups.forEach(({kind,ids})=>{
+    if(filter!=='all'&&filter!==kind)return;
+    body+=`<div class="cat">${t(...categories[kind])}</div><div class="tracks">`;
+    ids.forEach(id=>{
+      const song=lessons[id];
+      body+=`<button data-lesson="${id}" class="track" aria-current="${id===lessonId}"><span class="cover ${kind}">${icon(kind,21)}</span>
+        <span class="tracktext"><strong>${t(...song.title)}</strong><small>${artistName(song)} · ${song.bpm} BPM</small></span>${icon('right',16)}</button>`;
+    });
+    body+='</div>';
+  });
+  show(songLabel()+' · '+t(songCount+' songs',songCount+' 首歌'),body);
+}
+function nav(){
+  const active=chapterOf(lessonId);
+  let html=`<div class="book"><div class="bookicon">${icon('book',22)}</div><div><strong>${t('Acoustic guitar','木吉他')}</strong><small>${t(chapters.length+' chapters · '+course.length+' lessons',chapters.length+' 章 · '+course.length+' 节课')}</small></div></div>`;
+  chapters.forEach((c,i)=>{
+    html+=`<details class="chapter" ${active===i?'open':''}><summary><span>${String(i+1).padStart(2,'0')}</span>${t(...c.title)}${icon('down',15)}</summary>`;
+    c.ids.forEach((id,j)=>{
+      html+=`<button class="sideitem" data-lesson="${id}" aria-current="${lessonId===id}"><span>${i+1}.${j+1}</span>${t(...lessons[id].title)}</button>`;
+    });
+    html+='</details>';
+  });
+  html+=`<div class="cat">${t('Practice','练习')}</div><button class="sideitem launch" data-songs>${icon('song',17)}${songLabel()}<b>${songCount}</b></button>
+  <button class="sideitem" data-quiz>${icon('quiz',17)}${t('Note quiz','认音小测')}</button>`;
+  return html;
+}
+function goTo(j){
+  const pos=order.indexOf(lessonId)+j;
+  if(pos>=order.length)quiz();
+  else if(pos>=0)switchLesson(order[pos]);
+}
+function changeLine(delta){
+  const count=+$('lines').dataset.size;
+  const newStart=(Math.floor(index/count)+delta)*count;
+  if(newStart>=0&&newStart<steps().length)choose(newStart,false);
+}
+function updateNav(){
+  const ci=chapterOf(lessonId),l=lesson(),c=chapters[ci],k=order.indexOf(lessonId);
+  $('menu').innerHTML=icon('menu',18)+tabLabel()+icon('down',16);
+  $('browse').innerHTML=icon('song',18)+songLabel()+'<b>'+songCount+'</b>';
+  $('browse').setAttribute('aria-current',!!l.kind);
+  $('lesson').textContent=l.kind?t(...categories[l.kind])+' · '+artistName(l):t('Chapter '+(ci+1)+' · Lesson ','第 '+(ci+1)+' 章 · 第 ')+(c.ids.indexOf(lessonId)+1)+t('',' 课');
+  $('backLesson').disabled=!k;
+  $('forwardLesson').disabled=k===order.length-1;
+  const next=k===order.length-1?t('Take the quiz','开始小测'):l.kind?t('Next song','下一首'):k===course.length-1?t('Start songs','开始歌曲练习'):t('Next lesson','下一课');
+  $('advance').innerHTML=next+icon('right',16);
+  label('forwardLesson',next,icon('right',17));
+  label('backLesson',l.kind?t('Previous exercise','上个练习'):t('Previous lesson','上一课'),icon('left',17));
+  $('paired').hidden=![9,10].includes(lessonId);
+  $('paired').textContent=lessonId===9?t('Try power chords','练习强力和弦'):t('Try the riff','练习乐句');
+  label('beforeLine',t('Previous line','上一行'),icon('left',16));
+  label('afterLine',t('Next line','下一行'),icon('right',16));
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');
+  if(!b)return;
+  if(b.hasAttribute('data-songs'))songbook();
+  if(b.hasAttribute('data-filter'))songbook(b.dataset.filter);
+});
+document.addEventListener('toggle',e=>{
+  const d=e.target;
+  if(!d.matches('details.chapter')||!d.open)return;
+  d.parentElement.querySelectorAll('details.chapter').forEach(x=>{if(x!==d)x.open=false});
+},true);
+$('beforeLine').onclick=()=>changeLine(-1);
+$('afterLine').onclick=()=>changeLine(1);
+$('showAll').onclick=()=>{follow=!follow;save('follow',follow);sequence()};
+$('paired').onclick=()=>switchLesson(lessonId===9?10:9);
+
 
 function drawNeck(n){
   const W=$('neck').clientWidth;
@@ -514,6 +1050,7 @@ function drawNeck(n){
 }
 
 
+let follow=get('follow',matchMedia('(max-width: 940px)').matches);
 let lessonId=+get('lesson',0);
 if(!lessons[lessonId])lessonId=0;
 let index=0, mode='names', preview=null, running=false, timer, clock, stopAtEnd=false, startAt=0;
@@ -573,21 +1110,13 @@ function freePlay(code){
   pause();stopAtEnd=false;preview=note(+code[0],+code[1]);sound(preview);redraw();
 }
 function switchLesson(j){
+  if(!lessons[j])return;
   pause();preview=null;stopAtEnd=false;index=0;lessonId=j;save('lesson',j);
   if(steps()[0].chord&&mode==='staff')mode='names';
-  setSpeed(j===9||j===10?45:60);
+  setSpeed(lesson().bpm||60);
+  try{history.replaceState(null,'','#'+slugs[j])}catch{}
   if($('panel').open)$('panel').close();
   render();window.scrollTo({top:0});
-}
-function nav(){
-  let html=`<div class="book"><div class="bookicon">${icon('book',22)}</div><div><strong>${t('Acoustic guitar','木吉他')}</strong><small>${t('Book 1 · Beginner','第一册 · 入门')}</small></div></div>`;
-  const groups={0:t('First notes','基础音符'),6:t('Chords & technique','和弦与技巧'),9:t('Song practice','歌曲练习')};
-  lessons.forEach((l,i)=>{
-    if(groups[i])html+=' <div class="cat">'+groups[i]+'</div>';
-    html+=`<button class="sideitem" data-lesson="${i}" aria-current="${lessonId===i}"><span>${String(i+1).padStart(2,0)}</span>${i===10?t('Power chords','强力和弦'):t(...l.title)}</button>`;
-  });
-  html+=`<div class="cat">${t('Review','复习')}</div><button class="sideitem" data-quiz>${icon('quiz',17)}${t('Note quiz','认音小测')}</button>`;
-  return html;
 }
 function musical(n){return n.name+(n.chord?'':`<sub>${n.oct}</sub>`)}
 function details(n){
@@ -609,7 +1138,14 @@ function tabSVG(list,width){
   });
   return svg+'</svg>';
 }
+function duration(n){
+  return t(n.beats+' beat'+(n.beats===1?'':'s'),n.beats+' 拍');
+}
 function caption(n,i){
+  if(lessonId>10){
+    if(n.chord)return (n.dir==='down'?'↓ ':'↑ ')+duration(n);
+    if(lesson().kind||chapterOf(lessonId)===1)return duration(n);
+  }
   if(lessonId===5)return t(n.beats+' beat'+(n.beats>1?'s':''),n.beats+' 拍');
   if(n.chord){
     if(lessonId===6)return chords[n.name][0].replaceAll('x','×');
@@ -620,16 +1156,25 @@ function caption(n,i){
 }
 function sequence(){
   const w=Math.max(240,$('sequence').clientWidth-2),len=steps().length;
-  let size=len===16?8:len===12?6:len===10?5:len;
-  const max=Math.max(3,Math.floor((w-(mode==='names'?0:50))/(mode==='names'?(lessonId===6?68:54):39)));
+  let size=len===12?6:len===10?5:Math.min(8,len);
+  const max=Math.max(3,Math.floor((w-(mode==='names'?0:50))/(mode==='names'?(lessonId===6||steps().some(n=>n.name.length>3)?72:56):39)));
   if(size>max)size=Math.ceil(size/Math.ceil(size/max));
+  if(len>8&&len%size===1&&size>4)size--;
+  const page=Math.floor(index/size),pages=Math.ceil(len/size);
+  $('lines').hidden=pages===1;
+  $('lines').dataset.size=size;
+  $('lineNumber').textContent=t('Line ','第 ')+(page+1)+' / '+pages+t('',' 行');
+  $('beforeLine').disabled=page===0;
+  $('afterLine').disabled=page===pages-1;
+  $('showAll').textContent=follow?t('Show all lines','显示全部'):t('Follow one line','跟随当前行');
   let html='';
-  for(let start=0;start<len;start+=size){
+  for(let start=follow?page*size:0;start<len;start+=size){
+    if(follow&&start>page*size)break;
     const group=steps().slice(start,start+size);
     const cells=group.map((n,j)=>{
       const selected=!preview&&index===start+j;
       const name=n.chord?n.name+', '+details(n):details(n);
-      const content=mode==='names'?`<b>${musical(n)}</b><small>${caption(n,start+j)}</small>`:'';
+      const content=mode==='names'?`<b class="${n.name.length>=5?'long':''}">${musical(n)}</b><small>${caption(n,start+j)}</small>`:'';
       return `<button data-index="${start+j}" aria-current="${selected}" aria-label="${start+j}. ${name}">${content}</button>`;
     }).join('');
     if(mode==='names')html+=`<div class="seqrow" style="--n:${size}">${cells}</div>`;
@@ -645,6 +1190,7 @@ function sequence(){
 }
 function redraw(){
   const n=active(),which=n.positions[0],fing=which[2];
+  $('pitch').classList.toggle('wide',n.name.length>=5);
   label('pitch',t('Hear ','试听 ')+(n.name+(n.oct??'')),musical(n));
   if(n.chord){
     $('position').textContent=(n.dir==='up'?t('Upstroke','上扫'):t('Downstroke','下扫'))+' · '+t('Strings ','第 ')+(n.dir==='up'?n.positions.at(-1)[0]+'–'+which[0]:which[0]+'–'+n.positions.at(-1)[0])+t('',' 弦');
@@ -666,13 +1212,11 @@ function render(){
   select('en',!zh);select('zh',zh);
   $('desktop').innerHTML=nav();
   $('desktop').setAttribute('aria-label',t('Lessons','课程'));
-  $('menu').innerHTML=icon('menu',18)+t('Book 1 · All lessons','第一册 · 全部课程')+icon('down',17);
-  $('lesson').textContent=(lessonId>8?t('Song practice','歌曲练习'):t('Lesson','练习'))+' '+String(lessonId+1).padStart(2,0);
+  updateNav();
   $('title').textContent=t(...lesson().title);
   $('intro').textContent=t(...lesson().intro);
   $('tip').innerHTML=icon('tip',21)+`<div><strong>${t('Practice tip','练习提示')}</strong>　${t(...lesson().tip)}</div>`;
   $('credit').innerHTML=t('Independent companion to ','配合使用的独立练习页 · ')+'<a href="https://www.guitarcenter.com/Guitar-Center/Guitar-Center-Lessons-Acoustic-Guitar-Curriculum-Book-1-Book-Online-Audio-1500000033876.gc" target="_blank" rel="noopener noreferrer">'+t('Guitar Center Lessons · Acoustic Guitar Book 1','Guitar Center 木吉他第一册')+'</a>';
-  $('advance').innerHTML=(lessonId===10?t('Take the quiz','开始小测'):t('Next lesson','下一课'))+icon('right',16);
   const btn=(id,cap,ico)=>label(id,cap,icon(ico,19)+'<span>'+cap+'</span>');
   btn('chart',t('Note chart','音名表'),'chart');
   btn('guide',t('Quick guide','入门指南'),'book');
@@ -681,9 +1225,6 @@ function render(){
   select('loop',loop);select('tick',tick);select('view',tilt);
   label('view',t('3D view','立体视图'),icon('cube',17)+'3D<span>'+t('view','视图')+'</span>');
   label('prev',t('Previous step','上一步'),icon('prev',17));label('next',t('Next step','下一步'),icon('next',17));
-  label('backLesson',t('Previous lesson','上一课'),icon('left',17));
-  label('forwardLesson',t('Next lesson','下一课'),icon('right',17));
-  $('backLesson').disabled=lessonId===0;$('forwardLesson').disabled=lessonId===10;
   $('metro').innerHTML=icon('tempo',18);
   label('speed',t('Tempo in beats per minute','速度，每分钟拍数'));
   $('heading').textContent=lessonId===6?t('Chords','和弦'):t('Practice','练习');
@@ -710,7 +1251,9 @@ $('neck').onkeydown=e=>{
   if(dir){e.preventDefault();focusCell(String(+code+dir))}
 };
 $('neck').onclick=e=>{const code=e.target.dataset.cell;if(code)freePlay(code)};
-$('play').onclick=()=>{if(running)pause();else{if(stopAtEnd)index=0;run()}};
+$('play').onclick=()=>{if(running)pause();else{if(stopAtEnd)index=0;run();
+    const stage=$('stage');
+    if(follow&&stage.getBoundingClientRect().height<=innerHeight)stage.scrollIntoView({block:'start'})}};
 $('prev').onclick=()=>choose(index-1);
 $('next').onclick=()=>choose(index+1);
 $('pitch').onclick=()=>{pause();sound(active())};
@@ -718,9 +1261,9 @@ $('speed').oninput=e=>setSpeed(e.target.value);
 $('tick').onclick=()=>{tick=!tick;select('tick',tick);if(tick&&!running)metronome()};
 $('loop').onclick=()=>{loop=!loop;select('loop',loop)};
 $('view').onclick=()=>{tilt=!tilt;save('tilt',tilt);select('view',tilt);drawNeck(active())};
-$('backLesson').onclick=()=>switchLesson(lessonId-1);
-$('forwardLesson').onclick=()=>switchLesson(lessonId+1);
-$('advance').onclick=()=>lessonId===10?quiz():switchLesson(lessonId+1);
+$('backLesson').onclick=()=>goTo(-1);
+$('forwardLesson').onclick=()=>goTo(1);
+$('advance').onclick=()=>goTo(1);
 for(const id of ['zh','en'])$(id).onclick=()=>{zh=id==='zh';save('zh',zh);render()};
 for(const id of ['names','staff','tab'])$(id).onclick=()=>{mode=id;render()};
 document.addEventListener('click',e=>{
@@ -733,7 +1276,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
 let lastWidth=0;
 new ResizeObserver(()=>{
   const w=$('stage').clientWidth;
-  if(w!==lastWidth){lastWidth=w;redraw()}
+  if(w!==lastWidth){lastWidth=w;requestAnimationFrame(redraw)}
 }).observe($('stage'));
 
 
@@ -745,8 +1288,11 @@ function show(title,content){
 }
 $('close').onclick=()=>$('panel').close();
 $('panel').onclose=()=>guitarSound.stop();
-$('panel').onclick=e=>{if(e.target===$('panel')&&e.clientX<$('panel').getBoundingClientRect().left)$('panel').close()};
-$('menu').onclick=()=>show(t('Lessons','课程'),nav());
+$('panel').onclick=e=>{if(e.target===$('panel')){
+  const r=$('panel').getBoundingClientRect();
+  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$('panel').close();
+}};
+$('menu').onclick=()=>show(tabLabel(),nav());
 $('guide').onclick=()=>{
   const items=[
     [t('Hold the guitar','持琴与手型'),t('Sit upright with both feet supported. Rest the waist of the guitar on your thigh and tilt the neck slightly up. Keep your shoulders loose and the thumb of your fretting hand behind the neck.','坐直，双脚踩稳。琴身凹处放在大腿上，琴颈略向上抬。双肩放松，按弦手的拇指放在琴颈背后。')],
@@ -755,7 +1301,7 @@ $('guide').onclick=()=>{
     [t('Read the numbers','认识数字'),t('On the neck, 1, 2, 3 and 4 mean index, middle, ring and pinky. In tab the numbers are fret positions. A 0 means open and × means skip. Notes stacked in a column sound together. The small digit in E2 tells you the octave.','指板上的 1、2、3、4 分别代表食指、中指、无名指和小指。六线谱上的数字代表品位。0 是空弦，× 是不弹。同一列的数字一起弹。E2 里的小数字表示八度。')],
     [t('Read the staff','读五线谱'),t('Read from left to right. The five lines from bottom to top are E G B D F. The four spaces spell F A C E. A flat (♭) lowers a note by one fret. A sharp (♯) raises it by one fret.','从左往右读谱。五条线自下而上依次为 E、G、B、D、F。四个间自下而上是 F、A、C、E。降号（♭）降低半音，相当于低一品；升号（♯）升高半音，相当于高一品。')],
     [t('Practice slowly','慢速练习'),t('At 60 BPM each beat is one second. Turn on the click, loop one exercise and play along. Raise the tempo by five only when every note sounds clear.','每分钟 60 拍时，一拍是一秒。打开节拍器，循环播放一个练习并跟弹。每个音都弹清楚后，再把速度提高 5 拍。')],
-    [t('About this companion','关于本练习页'),t('These independent exercises follow the introductory topics described for Guitar Center Lessons Acoustic Guitar Book 1. The lesson numbers belong to this page. The Sweet Dreams exercises are extra practice.','本页根据 Guitar Center 木吉他第一册公开介绍的入门主题独立编写，课次为本站练习顺序。《Sweet Dreams》是补充练习。')]
+    [t('About this companion','关于本练习页'),t('These independent exercises follow the introductory topics described for Guitar Center Lessons Acoustic Guitar Book 1. The lesson numbers belong to this page. The songbook contains extra practice arrangements.','本页根据 Guitar Center 木吉他第一册公开介绍的入门主题独立编写，课次为本站练习顺序。曲库中的歌曲均为补充练习。')]
   ];
   show(t('Quick guide','入门指南'),items.map(([h,p])=>`<h3>${h}</h3><p>${p}</p>`).join(''));
 };
@@ -819,8 +1365,16 @@ function quiz(){
   }
   ask();
 }
-setSpeed(lessonId>8?45:60);
+setSpeed(lesson().bpm||60);
 render();
+function route(){
+  const id=slugs.indexOf(location.hash.slice(1));
+  if(location.hash==='#songs')songbook();
+  else if(location.hash==='#chapters')$('menu').click();
+  else if(id!==-1)switchLesson(id);
+}
+window.addEventListener('hashchange',route);
+route();
 
 
 </script>
