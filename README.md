@@ -25,6 +25,18 @@ Try the five-question quiz. It prioritizes missed positions in the next round. T
 
 从六根空弦开始，在音名、六线谱和五线谱之间切换。调慢速度，打开节拍器和循环播放。手机上默认跟随当前行，可用箭头换行，或选择「显示全部」。认音小测每轮五题，下一轮优先复习答错的位置。语言、课程、跟行设置及错题保存在本机浏览器中。
 
+## Both hands · 双手示范
+
+Each of the 33 lessons and 17 song arrangements has a 3D demonstration below the original 2D fretboard and practice line. [Try Sweet Dreams](https://erpan219.github.io/acoustic-guitar-practice/#hands) or [practice a fingerpicking roll](https://erpan219.github.io/acoustic-guitar-practice/#four-finger-roll).
+
+- Watch the guitarist from the front. Fret 1 is on the right, and string 6 is the thickest string. Follow the picking arrow.
+- Orange marks the note or strings to play. Green shows a finger to keep down. An open string needs no fretting finger.
+- Use the arrows to step through the exercise. Both players share the current note and tempo. Tap **½ speed** for slower playback or **Side** to change the angle.
+- Hands start fully opaque. Move **Hand opacity** to 75% to see the strings through them. The browser remembers the setting.
+- Tap a note on the practice line to return to the guided demonstration after exploring the fretboard.
+
+全部 33 课和 17 个歌曲练习版本都在原有的二维指板和练习谱下方提供双手示范。画面朝向吉他手，第 1 品在右侧，最粗的是第 6 弦。橙色表示正在弹奏，绿色表示手指继续按住。根据箭头方向拨弦或扫弦，点击「半速」放慢播放，点击「侧面」切换视角。双手默认完全不透明。将「手部不透明度」调到 75% 即可透过手看到琴弦，浏览器会记住设置。自由试音后，点按练习谱中的音符即可回到示范。
+
 ## Songbook · 曲库
 
 The 16 songs have 17 practice arrangements. These are short learning exercises with simplified rhythms, chord voicings or keys where indicated. Sweet Dreams has both a riff and a two-string power chord version.
@@ -43,14 +55,16 @@ The Sweet Dreams exercises use the Marilyn Manson arrangement of the song by Ann
 
 Ideas for browser-local practice and targeted review came from [Guitar Trainer](https://github.com/ivnvxd/guitar-trainer) and [FretBoard Trainer](https://github.com/David-Yang258/FretBoard-Trainer).
 
+The hand geometry is adapted from [WebXR Input Profiles assets](https://github.com/immersive-web/webxr-input-profiles) 1.0.20. The MIT license is included with the model data in `index.html`. The poses illustrate beginner fingering and picking choices for these practice arrangements.
+
 ## Testing
 
 With Python 3.10+ and Playwright installed, run the mobile tests from the repository root. The default run starts an isolated test server. The URL option checks that the published file matches the local build. Use the full run to open every exercise through the menus.
 
 ```sh
-python -m playwright install chromium webkit
+python -m playwright install webkit
 python tests/mobile_e2e.py --full
 python tests/mobile_e2e.py --url https://erpan219.github.io/acoustic-guitar-practice/
 ```
 
-The tests use Chromium with a Pixel 7 profile and WebKit with an iPhone 13 profile. Pass `--engine chromium` or `--engine webkit` to select one. Set `CHROMIUM_EXECUTABLE` or `WEBKIT_EXECUTABLE` for an existing browser installation. The tests check touch events, non-silent Web Audio buffers, playback timing, notation, filtering, saved settings, language switching, landscape layout and the quiz. Physical device audio output still depends on the device.
+Tests run in WebKit with iPhone 13 and iPad Pro 11 profiles. Select a single profile with `--device iphone` or `--device ipad`. Set `WEBKIT_EXECUTABLE` to use an existing WebKit installation. Checks cover touch input, non-silent Web Audio buffers, timing, the 2D fretboard, the two hand views, saved opacity, notation, filters, languages, landscape layout and the quiz. A physical device is needed to check the speaker output.

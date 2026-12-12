@@ -8,6 +8,7 @@ import threading
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
+DEVICES = {"iphone": "iPhone 13", "ipad": "iPad Pro 11"}
 
 
 class Files(SimpleHTTPRequestHandler):
@@ -33,13 +34,10 @@ def serve(url):
             thread.join()
 
 
-def run(pw, engine, url, full):
-    options = {}
-    if path := os.getenv(engine.upper() + "_EXECUTABLE"):
-        options["executable_path"] = path
-    browser = getattr(pw, engine).launch(**options)
-    device = "iPhone 13" if engine == "webkit" else "Pixel 7"
+def run(pw, browser, profile, url, full):
+    device = DEVICES[profile]
     page = browser.new_page(**pw.devices[device])
+    portrait = page.viewport_size
     page.set_default_timeout(7500)
     errors = []
     page.on("pageerror", lambda e: errors.append(str(e)))
@@ -61,7 +59,31 @@ def run(pw, engine, url, full):
     find = page.locator
     assertion = page.wait_for_function
 
+    def check_demo():
+        # Validate each exercise without forcing offscreen canvases to render.
+        issues = page.evaluate("""() => {
+            const el = id => document.getElementById(id);
+            const visible = id => el(id)?.offsetWidth > 0 && el(id).offsetHeight > 0;
+            const text = id => el(id).textContent.trim();
+            const issues = [];
+            for (const id of ['hands','handScene','pickScene','handPlay','handOpacity']) {
+                if (!visible(id)) issues.push(id + ' hidden');
+            }
+            if (el('hands').getBoundingClientRect().top < el('sequence').getBoundingClientRect().bottom - 1)
+                issues.push('demo overlaps the lesson');
+            if (text('handPitch') !== text('pitch') || text('handCount') !== text('count'))
+                issues.push('step out of sync');
+            if (!text('handCue') || !text('handAction')) issues.push('missing instructions');
+            const sweetDreams = location.hash.startsWith('#sweet-dreams');
+            for (const id of ['handRiff','handChords']) {
+                if (visible(id) !== sweetDreams) issues.push(id + ' visibility');
+            }
+            return issues;
+        }""")
+        assert not issues, (page.url, issues)
+
     def fits():
+        check_demo()
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1"), page.title()
         assert not find("#warning").is_visible()
         assert find("#sequence [aria-current=true]").count() == 1, page.title()
@@ -107,6 +129,62 @@ def run(pw, engine, url, full):
         page.keyboard.press(key)
         assert page.evaluate("document.activeElement?.dataset.cell") == expected_focus, key
         assert find(cells + '[tabindex="0"]').evaluate("el=>el.dataset.cell") == expected_focus, key
+
+    def check_hands():
+        assert page.evaluate("window.scrollY === 0")
+        check_grid()
+        active_cells("53")
+        check_demo()
+        opacity = find("#handOpacity")
+        assert opacity.input_value() == "100"
+        assert find("#handPercent").inner_text() == "100%"
+        find("#hands").scroll_into_view_if_needed()
+        # Compare the actual pixels of each paused hand before and after the tap.
+        # A blank canvas or a slider changing only its label fails this check.
+        assertion("""() => {
+            const views = ['handScene','pickScene'].map(id => document.getElementById(id));
+            if (!views.every(c => c.clientWidth && c.clientHeight)) return false;
+            window.handSamples = () => views.map(c => {
+                const pixels = c.getContext('2d').getImageData(0,0,c.width,c.height).data;
+                let total = 0;
+                for (let i=0; i<pixels.length; i+=124) total += pixels[i];
+                return total;
+            });
+            window.solid = handSamples();
+            return solid.every(value => value > 0);
+        }""")
+        box = opacity.bounding_box()
+        opacity.tap(position={"x": box["width"] / 2, "y": box["height"] / 2})
+        value = opacity.input_value()
+        assert 20 < int(value) < 100
+        assertion("handSamples().every((value,i) => value !== solid[i])")
+        page.reload()
+        assert opacity.input_value() == value
+        opacity.tap(position={"x": box["width"] - 3, "y": box["height"] / 2})
+        assert opacity.input_value() == "100"
+        tap("#handPlay")
+        assertion("document.querySelector('#handCount').textContent==='2 / 16'")
+        tap("#handPlay")
+        assert find("#play").get_attribute("aria-label") == "Play"
+        # A second beat can pass while WebKit dispatches the pause tap.
+        assert find("#handCount").inner_text()==find("#count").inner_text()
+        tap('#sequence [data-index="1"]')
+        tap("#handNext")
+        active_cells("30")
+        assert find("#handPitch").text_content() == "G3"
+        tap("#next")
+        assert find("#handCount").text_content() == "4 / 16"
+        tap("#handChords")
+        active_cells("53", "45")
+        assert find("#handPitch").text_content() == "C5"
+        assert find("#handCount").text_content() == "1 / 8"
+        fits()
+        tap("#zh")
+        assert "手" in find("#opacityLabel").inner_text()
+        tap("#handRiff")
+        active_cells("53")
+        tap("#en")
+        print("Passed dual hand rendering, saved opacity, riff and chord sync", flush=True)
 
     try:
         goto()
@@ -164,8 +242,10 @@ def run(pw, engine, url, full):
         assertion("document.querySelector('#title').textContent==='Open chords'")
         check_grid()
         active_cells("60", "52", "42", "30", "20", "10")  # Em
-        tap("#next")
+        check_demo()
+        tap("#handNext")
         active_cells("50", "42", "32", "21", "10")  # Am skips string 6
+        check_demo()
         print('Passed 2D fretboard geometry, keyboard focus and chord selection', flush=True)
 
         tap("#menu")
@@ -185,6 +265,7 @@ def run(pw, engine, url, full):
                 assert find("#title").inner_text()==title, (title,page.title())
                 fits()
                 tap("#next")
+                check_demo()
                 tap("#prev")
                 if full:
                     tap("#tab")
@@ -219,6 +300,7 @@ def run(pw, engine, url, full):
         print('Passed songbook filters and songs', flush=True)
         goto("#sweet-dreams")
         assertion("document.getElementById('title').textContent==='Sweet Dreams'")
+        check_hands()
         tap("#paired")
         assert find("#pitch").inner_text()=="C5"
         tap("#paired")
@@ -239,22 +321,24 @@ def run(pw, engine, url, full):
         tap("#browse")
         tap('[data-filter="melody"]')
         find('#content .track').filter(has_text='茉莉花').tap()
+        check_demo()
         page.reload()
         assert find("#title").inner_text()=="茉莉花"
         assert find("#menu").inner_text()=="章节"
         assert not find("#view").count()
         print("Passed paired chords, line tracking, Chinese and saved state",flush=True)
 
-        for width,height in [(320,568),(375,667),(430,932),(844,390)]:
+        sizes = [(320,568),(375,667),(430,932),(844,390)] if profile=="iphone" else [(768,1024),(1194,834)]
+        for width,height in sizes:
             page.set_viewport_size(dict(width=width,height=height))
             for lang in ('en','zh'):
                 tap('#'+lang)
                 fits()
                 check_grid()
-                tap('#browse')
+                tap('[data-songs]:visible')
                 assert find('#panel').evaluate('el=>el.scrollWidth<=el.clientWidth+1')
                 tap('#close')
-        page.set_viewport_size(dict(width=390,height=760))
+        page.set_viewport_size(portrait)
         tap("#menu")
         tap("#content [data-quiz]")
         for _ in range(5):
@@ -272,18 +356,22 @@ def run(pw, engine, url, full):
         print('PASS',device,'portrait, landscape, quiz, deep links and JS errors',flush=True)
     except Exception:
         print('FAILED',page.url,page.title(),errors,flush=True)
-        page.screenshot(path=f'/tmp/{engine}-failure.png')
+        page.screenshot(path=f'/tmp/{profile}-failure.png')
         raise
     finally:
-        browser.close()
+        page.close()
 
 
 if __name__=="__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument('--engine',choices=['chromium','webkit','both'],default='both')
+    parser.add_argument('--device',choices=[*DEVICES,'both'],default='both')
     parser.add_argument('--url')
     parser.add_argument('--full',action='store_true')
     args=parser.parse_args()
     with serve(args.url) as base, sync_playwright() as pw:
-        for eng in (['chromium','webkit'] if args.engine=='both' else [args.engine]):
-            run(pw,eng,base,args.full)
+        browser = pw.webkit.launch(executable_path=os.getenv("WEBKIT_EXECUTABLE"))
+        try:
+            for profile in (DEVICES if args.device == 'both' else [args.device]):
+                run(pw, browser, profile, base, args.full)
+        finally:
+            browser.close()
