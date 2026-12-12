@@ -1,0 +1,828 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f8f7f2">
+<meta name="description" content="Practice acoustic guitar in English or Chinese with an interactive fretboard, note charts, tabs, chords and slow playback.">
+<title>Six Strings • Acoustic Guitar</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2040%2040'%3E%3Cpath%20fill='%23df652e'%20d='M2,12C0,-4,40,-4,38,12Q32,37,20,39Q8,37,2,12Z'/%3E%3Ccircle%20cx='20'%20cy='15'%20r='7'%20fill='white'/%3E%3C/svg%3E">
+<style>
+:root{--paper:#f8f7f2;--ink:#183932;--soft:#5e706a;--line:#dedfd5;--hot:#c64f21;--orange:#f2773d;--fade:#f9e6d9;--card:#fffefa;--forest:#113b32;--serif:Georgia,"Times New Roman","Noto Serif CJK SC",serif}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+button,select,input{font:inherit;color:inherit;cursor:pointer;accent-color:var(--hot)}
+button{border:0;background:none;padding:0;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:580;transition:background .15s,color .15s,box-shadow .15s;touch-action:manipulation}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid #479fce;outline-offset:3px}
+button:disabled{opacity:.3;cursor:default}
+[hidden]{display:none!important}
+svg{display:block;flex-shrink:0}
+h1,h2,h3,p{margin:0}
+a{color:inherit;text-underline-offset:3px}
+header{border-bottom:1px solid var(--line);background:#fffefa}
+.wrap{margin:auto;width:min(1240px,92%)}
+.top,.right,.between,.group,.brand,.tools,.readout,.now,.switcher{display:flex;align-items:center}
+.between,.top{justify-content:space-between}
+.top{height:79px}
+.brand{gap:10px;font-family:var(--serif);font-size:29px;font-weight:bold;letter-spacing:-1.3px}
+.brand svg{width:38px;height:43px}
+.right{gap:30px}
+.right button{font-size:14px}
+.right>button:hover, .simple:hover{color:var(--hot)}
+.switcher{background:#efefe9;border-radius:10px;padding:4px;gap:3px}
+.switcher button{border-radius:7px;min-height:31px;padding:4px 15px;font-size:13px;color:#586861;font-weight:550}
+.switcher button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 4px #1c36211b}
+.switcher.lang{border-radius:30px}
+.lang button{border-radius:20px;min-width:59px}
+.lang button[aria-pressed=true]{background:var(--ink);color:white}
+.layout{display:grid;grid-template-columns:242px minmax(0,1fr);gap:clamp(28px,4vw,66px);padding-top:37px;padding-bottom:40px}
+aside{border-right:1px solid var(--line);padding:6px 24px 0 0}
+.book{display:flex;gap:11px;align-items:center;padding:0 0 23px 9px;margin-bottom:23px;border-bottom:1px solid var(--line)}
+.book strong{display:block;font-size:16px;letter-spacing:-.3px}
+.book small{display:block;color:var(--soft);font-size:13px}
+.bookicon{background:var(--forest);color:#fbdbb2;padding:10px;border-radius:5px 10px 10px 5px;box-shadow:inset 4px 0 #316055}
+.eyebrow,.cat{font-size:11px;letter-spacing:1.7px;font-weight:720;text-transform:uppercase}
+.cat{color:var(--soft);margin:23px 0 8px 11px}
+.sideitem{display:flex;justify-content:flex-start;width:100%;padding:12px 10px;gap:13px;font-size:14px;line-height:1.35;font-weight:520;letter-spacing:-.15px;color:#384f48;text-align:left;border-radius:10px;margin-bottom:3px}
+.sideitem span:first-child{font:12px ui-monospace,monospace;color:#76827d}
+.sideitem:hover,.round:hover:not(:disabled),.pill:hover,.sq:hover{background:#eaece4}
+.sideitem[aria-current=true]{color:#aa431c;font-weight:660;background:#f8e4d7}
+.sideitem[aria-current=true] span{color:#b5461a}
+.sideitem[aria-current=true]:after{content:"";width:6px;height:6px;border-radius:50%;margin-left:auto;background:var(--hot)}
+.eyebrow{color:#b84920;display:flex;gap:11px;align-items:center;margin-bottom:7px}
+.eyebrow:before{content:"";height:2px;background:#dc672e;width:24px}
+h1{font:500 clamp(36px,4.2vw,57px)/1.12 var(--serif);letter-spacing:-2.2px}
+:lang(zh-CN) h1{letter-spacing:0;font-weight:630;font-size:clamp(32px,3.7vw,50px)}
+:lang(zh-CN) .cat,:lang(zh-CN) .eyebrow{font-size:13px}
+:lang(zh-CN) .sideitem{font-size:15px}
+#intro{margin-top:10px;font-size:16px;color:#4e635c;max-width:830px;line-height:1.6}
+.group{gap:8px}
+.round,.sq{width:39px;height:39px;border-radius:50%;border:1px solid #cfd5cc;background:var(--card)}
+#stage{margin:25px 0 27px;background:var(--card);border-radius:22px;overflow:hidden;box-shadow:0 2px 6px #16342809,0 0 0 1px #2037291a}
+.forest{color:#fffef7;background:radial-gradient(ellipse at 57% 85%,#23544a 0%,#183f37 56%,#10332c 100%);position:relative;isolation:isolate;overflow:hidden}
+.forest:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.045;background:repeating-radial-gradient(ellipse at 105% 110%,transparent 0 24px,#d3f6c3 25px,transparent 26px 35px);mask-image:linear-gradient(90deg,transparent 0%,black 100%)}
+.readout{padding:23px 28px 5px;justify-content:space-between;gap:14px}
+.now{gap:16px}
+#pitch{gap:0;background:#ff9659;color:#2b2519;min-width:55px;height:55px;border-radius:16px;padding:0 9px;font-size:26px;font-weight:670;letter-spacing:-1px;box-shadow:0 2px 8px #071c1933}
+#pitch sub{font-size:.58em;margin-left:1px;align-self:center;transform:translateY(5px)}
+#pitch:hover{background:#ffb480}
+#position{font-size:18px;font-weight:610;letter-spacing:-.35px}
+#hand{font-size:14px;color:#c6d8cd;margin-top:2px}
+#view{border:1px solid #afcfbc66;border-radius:25px;height:37px;padding:0 14px;font-size:13px;font-weight:580;white-space:nowrap;color:#e6efe7}
+#view[aria-pressed=true]{background:#ffffff1a}
+#view:hover{background:#ffffff29}
+#neck{display:block;width:100%;user-select:none;touch-action:manipulation}
+#neck [data-cell]{cursor:pointer;fill:transparent}
+#neck [data-cell]:hover{fill:#ffcc8828}
+#neck [data-cell]:focus-visible{fill:#ffcc8833;outline:0;stroke:#ffe2a6;stroke-width:2}
+.tools{justify-content:space-between;gap:12px;padding:17px 27px}
+.player{display:flex;align-items:center;gap:14px}
+#play{border-radius:50%;background:var(--orange);color:#202e23;width:52px;height:52px;box-shadow:0 2px 3px #a84a2017}
+#play:hover{background:#ff9556}
+.icon{width:36px;height:40px;border-radius:9px}
+.icon:hover{background:#e9ebe2}
+.tempo{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
+.tempo output{min-width:64px;text-align:center}
+.tempo input{width:clamp(65px,9vw,135px);height:5px;accent-color:var(--forest)}
+#loop,#tick{color:var(--soft);display:flex;align-items:center;padding:9px 12px;border-radius:10px;font-size:14px}
+#loop[aria-pressed=true],#tick[aria-pressed=true]{background:#e1eee3;color:#164b35}
+#loop:hover,#tick:hover{background:#eeefe9}
+#musicTop{margin-bottom:14px;gap:8px}
+h2{font-size:20px;letter-spacing:-.55px;font-weight:670}
+#count{font-size:13px;font-weight:500;margin-left:9px;color:var(--soft);font-variant-numeric:tabular-nums}
+#sequence{display:grid;gap:11px}
+.seqrow{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:10px;position:relative}
+.seqrow button{background:#fffefa;border:1px solid #ddded4;border-radius:13px;flex-direction:column;gap:2px;padding:11px 0;min-height:76px}
+.seqrow b{font-size:23px;font-weight:620;letter-spacing:-.7px;line-height:1.3}
+.seqrow sub{font-size:.58em;font-weight:540;vertical-align:baseline;position:relative;top:.15em;margin-left:1px}
+.seqrow small{font-size:12px;color:#576961;font-weight:490}
+.seqrow button:hover{border-color:#db8d65}
+.seqrow button[aria-current=true]{border:1.5px solid #dc652d;background:#ffebdb;color:#ac4016;box-shadow:inset 0 0 0 .5px #dc652d}
+.seqrow button[aria-current=true] small{color:#9c431f}
+.score{position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;padding:8px 0}
+.score svg{width:100%}
+.scorebtns{position:absolute;inset:5px 0 5px 50px;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:2px}
+.scorebtns button{border-radius:9px}
+.scorebtns button:hover,.scorebtns button[aria-current=true]{background:#fb8d411c}
+.scorebtns button:focus-visible{outline-offset:-3px}
+#formatTip{font-size:13px;color:#516a60;margin-top:6px}
+#tip{display:flex;align-items:flex-start;gap:12px;font-size:14px;color:#405a52;margin:23px 0;line-height:1.65}
+#tip svg{margin-top:1px;color:#b75025}
+#tip strong{color:var(--ink)}
+.lower{border-top:1px solid var(--line);padding:17px 0;gap:12px}
+.lower small{color:#64756e;font-size:12px}
+.simple{font-size:14px;white-space:nowrap}
+dialog{color:var(--ink);background:var(--paper);border:none;padding:0;border-radius:22px;max-width:min(720px,94%);width:100%;max-height:90dvh;box-shadow:0 18px 80px #05130b36}
+dialog::backdrop{background:#0c211e80;backdrop-filter:blur(3px)}
+.dialogtitle{padding:20px 25px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--paper);z-index:2}
+.dialogcontent{padding:22px 25px;line-height:1.65;font-size:15px}
+.dialogcontent h3{font-size:17px;margin-bottom:4px}
+.dialogcontent p{margin-bottom:17px}
+.dialogcontent p:last-child{margin-bottom:0}
+#grid{display:grid;grid-template-columns:40px repeat(6,1fr);gap:4px;text-align:center;align-items:center;font-variant-numeric:tabular-nums}
+#grid button{background:#fffefa;border:1px solid #dcdfd5;border-radius:8px;height:41px}
+#grid button[data-open=true]{background:#dfeae0}
+#grid button[aria-pressed=true]{background:var(--fade);color:#a93e14;border-color:#c75b28}
+#grid span{font-size:13px;color:#586d62}
+#hear{min-height:30px;font-size:15px;font-weight:620;margin:4px 0 15px}
+#grid button:hover{border-color:var(--hot)}
+#menu{display:none}
+#warning{color:#a53717;font-size:14px;margin:12px 0}
+@media(max-width:1100px){.layout{grid-template-columns:215px minmax(0,1fr);gap:30px}aside{padding-right:16px}.tools{padding:15px 18px}.player{gap:6px}.tempo{gap:5px}.right{gap:16px}.seqrow{gap:6px}#tick,#loop{padding:9px}.top{height:72px}}
+@media(max-width:940px){.layout{display:block;padding-top:20px}aside{display:none}#menu{display:flex;width:100%;font-size:14px;justify-content:flex-start;color:var(--soft);border-bottom:1px solid var(--line);padding-bottom:13px;margin:0 0 19px}#menu svg:last-child{margin-left:auto}.wrap{width:min(92%,800px)}.lessonNav{column-gap:10px}.right{gap:19px}.sideitem{padding:14px 11px}.book{margin:0;padding:0 0 15px}}
+@media(max-width:650px){.wrap{width:92%}.top{height:66px}.right{gap:7px}.right>button span{display:none}.right>button{width:35px;height:42px}.brand{font-size:23px;gap:5px;letter-spacing:-1px}.brand svg{width:29px}.lang button{min-width:36px;padding:3px 8px}.layout{padding-top:14px}.eyebrow{font-size:10px}h1{font-size:36px;letter-spacing:-1.3px}.round{width:35px;height:35px}.group{gap:5px}.heading{align-items:flex-start}.heading .group{margin-top:18px}#intro{font-size:14px;margin-top:8px}#stage{border-radius:16px;margin:18px 0 22px}.readout{padding:17px 14px 5px;gap:7px}.now{gap:10px}#pitch{min-width:46px;height:46px;border-radius:12px;font-size:22px;padding:0 6px}#position{font-size:15px}#hand{font-size:12px}#view{padding:0 8px;gap:4px;height:34px}#view span{display:none}.tools{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px 15px}.tempo{grid-row:2;grid-column:1/-1;gap:9px;border-top:1px solid var(--line);padding:10px 0 3px}.tempo input{flex:1;width:auto;min-width:60px}.tools>.group{justify-content:flex-end}#play{width:45px;height:45px}.player{gap:3px}.tools>.group span{display:none}#loop,#tick{padding:9px}h2{font-size:18px}#count{display:none}#mode button{padding:4px 10px}.seqrow button{min-height:65px;padding:8px 0}.seqrow b{font-size:20px}.seqrow small{font-size:11px}.seqrow{gap:5px}#sequence{gap:6px}.dialogcontent,.dialogtitle{padding:16px}.lower{align-items:flex-start;flex-direction:column-reverse}.lower button{align-self:flex-end}#grid{grid-template-columns:24px repeat(6,1fr);gap:3px}}
+@media(max-width:390px){.right{gap:0}.lang button{padding:3px 5px;min-width:31px}.brand{font-size:20px}.brand svg{width:25px}#mode button{font-size:12px;padding:4px 7px}.tools{padding:11px}.readout{padding:14px 10px 0}.now{gap:7px}#view{font-size:12px;padding:0 6px}#position{font-size:14px}#hand{font-size:11px}.right>button{width:30px}#menu{font-size:13px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap top">
+<div class="brand"><svg viewBox="0 0 40 44" aria-hidden="true"><path fill="#e87037" d="M2 10C5-1 34-2 38 10C42 22 26 42 20 42C13 42-2 21 2 10Z"/><circle cx="20" cy="16" r="9.9" stroke="#ffdfa6" fill="none"/><circle cx="20" cy="16" r="7" fill="#183932"/><path stroke="#fff2cc" stroke-width="1.1" d="M18 2v28m4-28v28"/><path stroke="#183932" stroke-width="2.5" stroke-linecap="round" d="M15 30h10"/></svg>Six Strings</div>
+<div class="right">
+<button id="chart"></button><button id="guide"></button>
+<div class="switcher lang"><button id="en" lang="en">EN</button><button id="zh" lang="zh-CN">中文</button></div>
+</div></div></header>
+<div class="wrap layout">
+<aside><nav id="desktop"></nav></aside>
+<main>
+<button id="menu"></button>
+<div class="between heading"><div><div class="eyebrow" id="lesson"></div><h1 id="title"></h1></div><div class="group"><button class="round" id="backLesson"></button><button class="round" id="forwardLesson"></button></div></div>
+<p id="intro"></p>
+<div id="stage">
+<div class="forest">
+<div class="readout"><div class="now"><button id="pitch"></button><div><div id="position"></div><div id="hand"></div></div></div><button id="view"></button></div>
+<svg id="neck" role="group"></svg>
+</div>
+<div class="tools">
+<div class="player"><button class="icon" id="prev"></button><button id="play"></button><button class="icon" id="next"></button></div>
+<label class="tempo"><span id="metro"></span><input type="range" min="30" max="120" step="5" value="60" id="speed"><output for="speed" id="bpm"></output></label>
+<div class="group"><button id="tick"></button><button id="loop"></button></div>
+</div></div>
+<div id="warning" role="alert" hidden></div>
+<div class="between" id="musicTop"><h2><span id="heading"></span><span id="count"></span></h2>
+<div id="mode" class="switcher"><button id="names"></button><button id="tab"></button><button id="staff"></button></div></div>
+<div id="sequence"></div><p id="formatTip"></p>
+<div id="tip"></div>
+<div class="between lower"><small id="credit"></small><button id="advance" class="simple"></button></div>
+</main></div>
+<dialog aria-labelledby="dt" id="panel"><div class="dialogtitle between"><h2 id="dt"></h2><button class="round" id="close"></button></div><div id="content" class="dialogcontent"></div></dialog>
+<script>
+window.guitarSound = (() => {
+  let context, current;
+  const samples = new Map();
+
+  // Plucked-string partials. A stiff string has slightly sharp upper harmonics,
+  // and the brightest ones decay first. Cache each pitch after its first use.
+  function stringSample(midi) {
+    if (samples.has(midi)) return samples.get(midi);
+    const rate = 24000, buffer = context.createBuffer(1, 4 * rate, rate);
+    const data = buffer.getChannelData(0);
+    const base = 440 * 2 ** ((midi - 69) / 12);
+    const pluck = 0.165 + 0.013 * Math.sin(midi);
+    function mode(hz, amplitude, decay) {
+      const angle = 2 * Math.PI * hz / rate;
+      const r = Math.exp(-decay / rate);
+      const a = 2 * r * Math.cos(angle), b = r * r;
+      const count = Math.min(data.length, Math.ceil(7 * rate / decay));
+      let y = 0, previous = -amplitude * Math.sin(angle) / r;
+      for (let n = 0; n < count; n++) {
+        const next = a * y - b * previous;
+        previous = y;
+        y = next;
+        data[n] += y;
+      }
+    }
+    for (let k = 1; k <= 36 && k * base < 9000; k++) {
+      const hz = base * k * Math.sqrt(1 + 0.000033 * (k * k - 1));
+      const body = 1 + 0.42 * Math.exp(-(((hz - 195) / 38) ** 2))
+                     + 0.23 * Math.exp(-(((hz - 375) / 62) ** 2));
+      const amp = body * Math.sin(Math.PI * pluck * k) / k ** 1.21;
+      const decay = 1.15 + 0.0018 * hz + 0.045 * k * k;
+      mode(hz, amp, decay);
+      if (k <= 3) mode(hz * 1.002, amp * 0.21, decay * 1.7);
+    }
+    // Short body resonances and the soft contact noise of the pick.
+    mode(102, 0.13, 32);
+    mode(197, 0.11, 45);
+    mode(345, 0.07, 60);
+    let peak = 0, pick = 0;
+    for (let n = 0; n < data.length; n++) {
+      if (n < 640) {
+        pick = pick * 0.56 + (Math.random() - 0.5) * 0.18;
+        data[n] += pick * Math.exp(-n / 150);
+      }
+      data[n] *= Math.min(1, n / 52, (data.length - n) / 2400);
+      peak = Math.max(peak, Math.abs(data[n]));
+    }
+    for (let n = 0; n < data.length; n++) data[n] *= 0.57 / peak;
+    samples.set(midi, buffer);
+    return buffer;
+  }
+
+  function stop() {
+    if (!current) return;
+    const now = context.currentTime, {gain, voices} = current;
+    gain.gain.setTargetAtTime(0, now, 0.009);
+    for (const voice of voices) voice.stop(now + 0.055);
+    current = null;
+  }
+
+  function play(midis, beatSeconds = 1, direction = 'down') {
+    const Audio = window.AudioContext || window.webkitAudioContext;
+    if (!Audio || !midis.length) return false;
+    try {
+      if (!context || context.state === 'closed') context = new Audio();
+      if (context.state !== 'running') context.resume().catch(() => {});
+      const notes = midis.map(stringSample);
+      if (direction === 'up') notes.reverse();
+      stop();
+      const gain = context.createGain(), voices = [];
+      current = {gain, voices};
+      gain.gain.value = (direction === 'up' ? 0.82 : 1) / Math.sqrt(notes.length);
+      gain.connect(context.destination);
+      const start = context.currentTime + 0.005;
+      const spread = Math.min(0.023, beatSeconds * 0.07);
+      const length = Math.min(3.8, Math.max(0.5, beatSeconds * 1.7));
+      notes.forEach((buffer, i) => {
+        const voice = context.createBufferSource(), envelope = context.createGain();
+        voice.buffer = buffer;
+        voice.connect(envelope).connect(gain);
+        const t = start + i * spread;
+        envelope.gain.value = 0.95 + Math.random() * 0.05;
+        envelope.gain.setTargetAtTime(0, t + length * 0.7, length * 0.045);
+        voice.start(t);
+        voice.stop(t + length);
+        voices.push(voice);
+      });
+      return true;
+    } catch {
+      stop();
+      return false;
+    }
+  }
+  return {play, stop};
+})();
+// Guitar notation is written one octave above the sounding pitch.
+window.drawStaff = function drawStaff(steps, activeIndex, width) {
+  const ink = '#203c35', accent = '#c75225';
+  const dx = (width - 50) / Math.max(1, steps.length);
+  const letter = [0, 1, 1, 2, 2, 3, 4, 4, 5, 5, 6, 6];
+  const flatSteps = new Set();
+  const result = [`<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 ${width} 104" fill="${ink}" aria-hidden="true">`];
+  for (let line = 17; line <= 57; line += 10) {
+    result.push(`<path d="M0 ${line}H${width}" stroke="#89938f" stroke-width=".9"/>`);
+  }
+  // A treble clef with an octave mark. The inner spiral sits on the G line.
+  result.push(`<path d="M23.7 52.6 C15 48 17.8 36.7 26.2 36.7 C38.9 36.7 40 58 24.2 58
+    C14.4 58 8.5 51.1 8.5 42.8 C8.5 31.8 20.6 23.6 25.1 17.3
+    C27.9 13.3 28.4 9.4 26.9 7.2 C21.9 10.6 20.7 17.1 22.1 25
+    L30.1 65.8 C31.2 71.6 27.2 75.4 22.5 75.4 C17.6 75.4 14.3 71.9 14.3 67.9
+    C14.3 61.6 22.8 61.6 22.8 67.3 C22.8 69.9 20.3 71.9 18 71.1
+    C21 75.8 30.1 73.9 28.5 65.9 L20.5 25 C18.8 16.5 19.8 8.4 26.1 2.6
+    C32.6 8.5 31.4 19.9 25.6 26.7 C20 33.1 12.2 38 12.2 45.9
+    C12.2 52.5 17 56.5 24.1 56.5 C36.7 56.5 36.7 40.7 26.1 40.7
+    C19.8 40.7 18.6 48.4 24 52Z"/>
+    <path fill="none" stroke="${ink}" stroke-width="1.4"
+      d="M23 85 C13.9 80.9 24.2 77.6 25.4 81.7 C26.3 84.5 19.6 85.6 19.6 88.5 C19.6 92 26.3 91.8 26.3 88.4 Q26.3 86.7 23 85Z"/>`);
+  steps.forEach(({midi, beats, name}, index) => {
+    // Position zero is the bottom staff line (written E4).
+    const pos = 7 * (Math.floor(midi / 12) - 4) + letter[midi % 12] - 2;
+    const x = 50 + (index + .5) * dx, y = 57 - pos * 5;
+    const flat = /[♭b]/.test(name || '') || [1, 3, 6, 8, 10].includes(midi % 12);
+    const color = index === activeIndex ? accent : ink;
+    result.push(`<g transform="translate(${x} ${y})" fill="${color}">`);
+    for (let p = -2; p >= pos; p -= 2)
+      result.push(`<path stroke="#697a74" d="M-9 ${5*(pos-p)}h18"/>`);
+    for (let p = 10; p <= pos; p += 2)
+      result.push(`<path stroke="#697a74" d="M-9 ${5*(pos-p)}h18"/>`);
+    if (flat && !flatSteps.has(pos)) {
+      result.push('<path fill-rule="evenodd" d="M-15 -15h1.2v12.8C-8 -8 -5 .5 -15 5.9ZM-13.8 -.3v4Q-8.6 -1 -11.9 -1.5Q-13 -1.5 -13.8 -.3Z"/>');
+      flatSteps.add(pos);
+    } else if (!flat && flatSteps.delete(pos)) {
+      result.push('<path fill-rule="evenodd" d="M-15 -11h1.2v7l4.8-1.7V11h-1.2V4L-15 5.7ZM-13.8 -1.6v4.6l3.6-1.3v-4.6Z"/>');
+    }
+    if (beats >= 4) {
+      result.push('<path fill-rule="evenodd" d="M-7 0a7 5 0 1 0 14 0a7 5 0 1 0-14 0 M-3-1Q-3-6 1-3.3Q3-2 3 1Q3 6-1 3.3Q-3 2-3-1Z"/>');
+    } else {
+      const up = pos < 4;
+      result.push(`<g transform="scale(${up ? '1 1' : '-1 -1'})"><path d="M4.6 -1H6V-32H4.6Z"/>`);
+      if (beats === .5) result.push(`<path transform="${up ? '' : 'translate(10.6 0) scale(-1 1)'}" d="M5-32C6-23 18-22 11-9C13-20 9-20 5-22Z"/>`);
+      result.push('</g>');
+      const hole = beats >= 2 ? 'M-5.1 0a5.1 2.4 0 1 0 10.2 0a5.1 2.4 0 1 0-10.2 0' : '';
+      result.push(`<path transform="rotate(-24)" fill-rule="evenodd" d="M-6.2 0a6.2 4.4 0 1 0 12.4 0a6.2 4.4 0 1 0-12.4 0${hole}"/>`);
+    }
+    result.push('</g>');
+  });
+  return result.join('') + '</svg>';
+};
+
+'use strict';
+const $=id=>document.getElementById(id);
+function get(key,defaultValue){
+  try{return JSON.parse(localStorage.getItem('sixStrings:'+key))??defaultValue}catch{return defaultValue}
+}
+function save(key,item){try{localStorage.setItem('sixStrings:'+key,JSON.stringify(item))}catch{}}
+let zh=get('zh',false), tilt=get('tilt',true),loop=false,tick=false;
+const t=(en,cn)=>zh?cn:en;
+const freqs=[0,64,59,55,50,45,40], tuning=['','E','B','G','D','A','E'];
+const noteNames=['C','D♭','D','E♭','E','F','G♭','G','A♭','A','B♭','B'];
+const alt=['C','C♯','D','D♯','E','F','F♯','G','G♯','A','A♯','B'];
+const finger=f=>t(['Open','Index','Middle','Ring','Pinky'],['空弦','食指','中指','无名指','小指'])[f];
+const ord=s=>t(['','1st','2nd','3rd','4th','5th','6th'][s]+' string','第 '+s+' 弦');
+const fret=f=>f?t('Fret '+f,'第 '+f+' 品'):t('Open','空弦');
+function note(s,f=0,beats=1,dir=''){
+  const midi=freqs[s]+f, name=noteNames[midi%12], oct=Math.floor(midi/12)-1;
+  return {s,f,midi,name,oct,beats,dir,positions:[[s,f,Math.min(f,4)]],pitches:[midi]};
+}
+const chords={
+  Em:['022000','023000'],Am:['x02210','002310'],C:['x32010','032010'],
+  G:['320003','210003'],D:['xx0232','000132'],A:['x02220','001230'],
+  E:['022100','023100'],Dm:['xx0231','000231'],D7:['xx0212','000213'],
+  G7:['320001','320001'],C5:['x35xxx','013000'],'A♭5':['46xxxx','130000'],G5:['35xxxx','130000']
+};
+function chord(name,dir='down',beats=1){
+  const [pattern,hands]=chords[name], positions=[];
+  [...pattern].forEach((f,j)=>{if(f!=='x') positions.push([6-j,Number(f),Number(hands[j])])});
+  return {name,positions,dir,beats,chord:true,pitches:positions.map(([s,f])=>freqs[s]+f)};
+}
+const tune=[6,5,4,3,2,1].map(s=>note(s));
+const seq=(pairs,b=1)=>pairs.split(' ').map(code=>note(+code[0],+code[1],b));
+const lessons=[
+  {
+    title:['Open strings','认识空弦'],
+    intro:['Tap each string from thickest to thinnest. Then play along without pressing any frets.','从最粗的第 6 弦开始，依次点到最细的第 1 弦。再跟着弹一遍，不用按弦。'],
+    tip:['Both outside strings are E. Play the low E, then the high E. The second one is two octaves higher.','最外侧的两根弦都是 E 音。先弹低音 E，再弹高音 E，听听相差两个八度的声音。'],
+    steps:tune
+  },{
+    title:['Strings 1 & 2','第 1、2 弦'],
+    intro:['Start on the thin E string. Play E, F and G, then move to the B string for B, C and D.','从最细的 E 弦开始，弹 E、F、G，再移到 B 弦，弹 B、C、D。'],
+    tip:['Play fret 1 with your index finger and fret 3 with your ring finger. Press just behind the metal fret, toward the headstock.','用食指按第 1 品，无名指按第 3 品。指尖靠近品丝，落在品丝朝琴头的一侧。'],
+    steps:seq('10 11 13 20 21 23')
+  },{
+    title:['Strings 3 & 4','第 3、4 弦'],
+    intro:['Alternate open strings and fretted notes. On the G string, use your middle finger to play A.','交替练习空弦和按弦。在 G 弦上用中指按第 2 品，弹出 A 音。'],
+    tip:['Keep your thumb behind the neck. Curl your fingertips so each note rings without touching the next string.','拇指放在琴颈背后，手指自然弯曲，用指尖按弦，避免碰到邻弦。'],
+    steps:seq('30 32 30 40 42 43')
+  },{
+    title:['Strings 5 & 6','第 5、6 弦'],
+    intro:['Listen for the lower notes. Play A, B and C on string 5, then E, F and G on the thickest string.','听听低音区的声音。在第 5 弦弹 A、B、C，然后在最粗的弦上弹 E、F、G。'],
+    tip:['Rest your picking forearm lightly on the guitar. Use a small motion for each pluck so you only hear one string.','拨弦手的前臂轻搭在琴身上。用小幅度的动作拨弦，每次只让一根弦发声。'],
+    steps:seq('50 52 53 60 61 63')
+  },{
+    title:['C major scale','C 大调音阶'],
+    intro:['Play C, D, E, F, G, A, B and the higher C. Say the note names as you play.','从 C 开始，依次弹 C、D、E、F、G、A、B，再弹高八度的 C。一边弹一边唱出音名。'],
+    tip:['Once you can play up the scale, use the previous-note button to work back down. Try one note per beat.','熟悉上行音阶后，用“上一个音”按钮从高音往回练。每拍弹一个音。'],
+    steps:seq('53 40 42 43 30 32 20 21')
+  },{
+    title:['Reading rhythm','认识节奏'],
+    intro:['Count to four in a steady voice. Play four short notes, then two longer notes, then let the last note ring for four beats.','均匀地数四拍。先弹四个四分音符，再弹两个二分音符，最后的全音符保持四拍。'],
+    tip:['Turn on the click and choose Staff. A filled head with a stem lasts one beat here, an open head with a stem lasts two, and the open oval lasts four.','打开节拍器，选择五线谱。这里的实心符头带符干为一拍，空心符头带符干为两拍，只有空心符头为四拍。'],
+    steps:[...seq('10 11 13 11'),note(1,0,2),note(2,3,2),note(2,1,4)]
+  },{
+    title:['Open chords','开放和弦'],
+    intro:['Start with Em and Am. Tap a chord to hear it. The circles show finger numbers, 0 means open and × means skip that string.','先练 Em 和 Am。点按和弦试听。圆圈里的数字表示指法，0 表示空弦，× 表示不要弹这根弦。'],
+    tip:['Use 1 for index, 2 for middle, 3 for ring and 4 for pinky. Pick each string separately to check for a clear sound before strumming.','1 是食指，2 是中指，3 是无名指，4 是小指。先逐弦拨响，确认每个音都清晰后再扫弦。'],
+    steps:['Em','Am','C','G','D','A','E','Dm','D7','G7'].map(n=>chord(n,'down',4))
+  },{
+    title:['Strumming','扫弦练习'],
+    intro:['Play Em for four beats, then Am for four. Count “one, two and, three, four and” for each chord.','Em 和 Am 各弹四拍。每个和弦数“一、二和、三、四和”，在“和”上向上扫弦。'],
+    tip:['Let your wrist swing freely. On each downstroke, start at the thickest string in the chord. On an upstroke, start at the thin E.','手腕自然摆动。下扫从和弦中最粗的发声弦开始，上扫从最细的 E 弦开始。'],
+    steps:['Em','Am'].flatMap(n=>[1,.5,.5,1,.5,.5].map((b,j)=>chord(n,[2,5].includes(j)?'up':'down',b)))
+  },{
+    title:['Picking patterns','分解和弦'],
+    intro:['Hold Em with your middle and ring fingers on strings 5 and 4 at fret 2. Pick the strings one at a time.','中指、无名指分别按住第 5、4 弦第 2 品，保持 Em 和弦指型，逐根拨弦。'],
+    tip:['Use your thumb on the three bass strings. Try index on string 3, middle on string 2 and ring on string 1.','用拇指拨第 6、5、4 弦，食指拨第 3 弦，中指拨第 2 弦，无名指拨第 1 弦。'],
+    steps:seq('60 52 42 30 20 10 20 30').map(n=>{if(n.s===4)n.positions[0][2]=3;return n})
+  },{
+    title:['Sweet Dreams','Sweet Dreams'],
+    intro:['Play two notes per beat for this Marilyn Manson riff. Count “1 & 2 & 3 & 4 &” twice.','用木吉他练习玛丽莲·曼森版的简化乐句。每拍均匀弹两个音，数两遍“一和二和三和四和”。'],
+    tip:['Keep your ring finger on string 5, fret 3 for the first eight notes. Let the open G string ring clearly. Start at 45 BPM.','前八个音里，无名指一直按住第 5 弦第 3 品。注意让 G 空弦清晰发声。从每分钟 45 拍开始。'],
+    steps:seq('53 53 30 53 31 53 30 53 64 64 41 43 63 63 40 41',.5)
+  },{
+    title:['Sweet Dreams chords','Sweet Dreams 和弦'],
+    intro:['Strum just two strings at a time. Play C5 for four beats, A♭5 for two and G5 for two.','每次只扫两根弦。C5 弹四拍，A♭5 弹两拍，G5 弹两拍。'],
+    tip:['Hold the same two-finger shape as you change chords. Slide both fingers one fret toward the headstock to go from A♭5 to G5.','换和弦时保持相同的双指指型。从 A♭5 换到 G5 时，两指一起朝琴头方向移动一品。'],
+    steps:['C5','C5','C5','C5','A♭5','A♭5','G5','G5'].map(n=>chord(n))
+  }
+];
+const svgPaths={
+  left:'M15 6l-6 6 6 6',right:'M9 6l6 6-6 6',down:'M6 9l6 6 6-6',
+  prev:'M5 5v14M18 5L8 12l10 7Z',next:'M19 5v14M6 5l10 7-10 7Z',
+  play:'M7 4.8a1 1 0 0 1 1.55-.85l11 7.2a1 1 0 0 1 0 1.7l-11 7.2A1 1 0 0 1 7 19.2Z',
+  pause:'M6 5h3v14H6ZM15 5h3v14h-3Z',
+  loop:'M17 2l4 4-4 4M21 6H7a4 4 0 0 0-4 4v1M7 22l-4-4 4-4M3 18h14a4 4 0 0 0 4-4v-1',
+  book:'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14',
+  chart:'M3 4h18v16H3ZM9 4v16M15 4v16M3 9h18M3 15h18',
+  tip:'M9 18h6m-5 3h4M9 15q0-1-2-3a6.5 6.5 0 1 1 10 0q-2 2-2 3',
+  menu:'M4 6h16M4 12h16M4 18h16',close:'M6 6l12 12M18 6 6 18',
+  cube:'M12 2L3 7v10l9 5 9-5V7ZM3 7l9 5 9-5M12 12v10',
+  tempo:'M3 18A10 10 0 1 1 21 18H3ZM12 15l5-7M6 13h.5m11 0h.5M12 7v1',
+  click:'M9 3h6l5 18H4ZM6 16h12M11 16l8-12M7 12h3',
+  quiz:'M12 2a10 10 0 1 1 0 20 10 10 0 1 1 0-20M8 12l3 3 5-6'
+};
+function icon(n,size=20){return `<svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="${['play','pause','next','prev'].includes(n)?'currentColor':'none'}"><path d="${svgPaths[n]}"/></svg>`}
+
+
+function drawNeck(n){
+  const W=$('neck').clientWidth;
+  if(!W)return;
+  const sm=W<600, H=sm?161:181, Y=sm?19:24, T=tilt?1:0, shift=(sm?10:21)*T, slope=(sm?6:13)*T;
+  const L=sm?64:Math.min(218,W*.25), F=lessonId===10?6:sm?4:5;
+  const bend=T*(sm?.06:.11), X=k=>(W-L-2)*(1-2**(-k/12))/(1-2**(-F/12))+L;
+  function P(x,v,z=0){
+    let u=(x-L)/(W-L);
+    return [x-v*shift+z*.25*T,Y+H*(v+u*bend*(v-.5))+(1-u)*slope-z];
+  }
+  const path=(a,b,c,w=1)=>`<path d="M${a}L${b}" fill="none" stroke="${c}" stroke-width="${w}"/>`;
+  const polygon=(xy,c,props='')=>`<polygon points="${xy.join(' ')}" fill="${c}" ${props}/>`;
+  const circle=([x,y],r,c)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;
+  const text=([x,y],v,c,size,bold=550)=>`<text x="${x}" y="${y}" fill="${c}" font-weight="${bold}" text-anchor="middle" dominant-baseline="central" font-size="${size}">${v}</text>`;
+  const r=W+shift+6;
+  const grad=(id,colors,h=false)=>`<linearGradient id="${id}" x2="${+h}" y2="${+!h}">${colors.map((c,j)=>`<stop offset="${j/(colors.length-1)}" stop-color="${c}"/>`).join('')}</linearGradient>`;
+  let art=`<defs>
+    ${grad('rose',['#311e1b','#543329','#633e2c','#533127','#46281f','#361d16'])}
+    ${grad('head',['#291a15','#4c2f21','#543325','#2e1c16'],true)}
+    ${grad('chrome',['#79634e','#f4e4c3','#998975','#6c5b4e','#c3b29e','#ffeeca','#75624e'],true)}
+    ${grad('steel',['#544536','#d5cebd','#fff8e3','#a39482','#7e7060','#d2c5ad','#776452'])}
+    ${grad('gold',['#9c6537','#d79956','#fad69b','#ce9258','#c98749'],true)}
+    <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".021 .57" numOctaves="3" stitchTiles="stitch"/></filter>
+    <clipPath id="neckclip">${polygon([P(L,0),P(r,0),P(r,1),P(L,1)],'white')}</clipPath>
+  </defs>`;
+  const v=s=>(s-.5)/6;
+  const pos=(s,f)=>P(f?X(f)-Math.min(26,(X(f)-X(f-1))*.39):L-(sm?23:30),v(s),1.5);
+  const pegs=[];
+  if(!sm){
+    const left=-6;
+    for(let s=1;s<=6;s++){
+      const Xp=(L-55)*(.14+.31*((s<=3?3-s:s-4))),up=s<=3;
+      const center=P(Xp,up?.16:.84);
+      pegs.push(center);
+      const [cx,cy]=P(Xp,up?-.09:1.09);
+      art+=`<rect x="${cx-4}" y="${up?cy:cy-42}" width="8" height="42" fill="url(#chrome)"/>
+       <rect x="${cx-14}" y="${cy-6}" rx="5" width="28" height="13" fill="url(#steel)" stroke="#806b52"/>`;
+    }
+    const top=P(L,0),bottom=P(L,1);
+    art+=`<path d="M-10 ${P(left,-.035)[1]} L${P(L-91,.01)} Q${P(L-51,.085)} ${top} L${bottom} Q${P(L-54,.915)} ${P(L-91,.99)} L-10 ${P(left,1.035)[1]}Z" stroke="#b88e62" stroke-width="2.5" fill="url(#head)"/>`;
+    for(const [x,y] of pegs)art+=circle([x,y+1],13,'#22120d')+circle([x,y],12,'url(#steel)')+circle([x,y],8,'#493d30')+circle([x,y],6.5,'url(#chrome)');
+    art+=`<g transform="translate(${L*.32} ${P(L*.32,.5)[1]}) rotate(-5)" fill="#e6c994"><path d="M-28 0Q-12 -10 -4 0Q-12 10 -28 0M28 0Q12 -10 4 0Q12 10 28 0M0-17Q-8-9 0-3Q8-9 0-17M0 17Q-8 9 0 3Q8 9 0 17"/><circle r="2.5"/></g>`;
+  }
+  const thick=3+9*T;
+  art+=polygon([P(L,1),P(r,1),P(r,1,-thick),P(L,1,-thick)],'#261710');
+  art+=polygon([P(L,0),P(r,0),P(r,1),P(L,1)],'url(#rose)');
+  art+=`<rect x="0" y="0" width="100%" height="100%" filter="url(#grain)" clip-path="url(#neckclip)" opacity=".18" style="mix-blend-mode:overlay"/>`;
+  for(const edge of [0,1]){
+    art+=path(P(L,edge),P(r,edge),'#dcbd88',3)+path(P(L,edge,1),P(r,edge,1),'#fbebc8',.9);
+  }
+  for(let j=0;j<=F;j++){
+    const x=X(j);
+    art+=path(P(x+1,0),P(x+1,1),'#1c0e0db3',j?7:12);
+    art+=path(P(x,0),P(x,1),j?'#9f8e76':'#e6d0a4',j?4:9);
+    art+=path(P(x-1,0),P(x-1,1),j?'#fff5dc':'#fff4d7',j?1.5:4);
+    if(j>0){
+      const center=(X(j-1)+x)/2;
+      art+=text(P(center,1,-thick-19),j,'#d7e5d8',13);
+      if(j===3||j===5)art+=circle(P(center,.5),sm?4.5:6,'#efdbb9')+circle(P(center,.5),sm?3:4.5,'#d0c4b2');
+    }
+  }
+  let hits='';
+  for(let s=1;s<=6;s++){
+    const chosen=n.positions.find(a=>a[0]===s);
+    const a=P(L,v(s),1.5),b=P(r,v(s),1.5),strW=.65+s*.38;
+    const start=sm?[0,a[1]]:pegs[s-1];
+    art+=path(start,a,'#d8ba8b',strW*.84)+path(P(L,v(s),-1),P(r,v(s),-1),'#1c0c0a99',strW+1);
+    art+=path(a,b,s<=2?'#e7ded0':'url(#gold)',strW);
+    if(s>=3)art+=path(P(L,v(s),2),P(r,v(s),2),'#f7d59f',.7);
+    if(chosen){
+      const [,f,d]=chosen;
+      art+=path(P(f?X(f):L,v(s),1.5),b,'#ff9850',3.2);
+      if(f){
+        const mid=pos(s,f);
+        art+=circle(mid,14,'#20140f99')+circle(mid,12.5,'#ffe5bc')+circle(mid,11,'#ff9659')+text(mid,d,'#2e2018',14,720)
+      }
+    }
+    const spot=pos(s,0),open=chosen&&chosen[1]===0;
+    art+=circle(spot,12,open?'#ff9758':'#271d17')+text(spot,n.chord?chosen?chosen[1]===0?'0':tuning[s]:'×':tuning[s],open?'#2d2117':'#ffedcd',13,680);
+    for(let k=0;k<=F;k++){
+      const left=k?Math.max(L+4,X(k-1)):L-(sm?44:53),right=k?X(k):L+3;
+      const corners=[P(left,(s-1)/6),P(right,(s-1)/6),P(right,s/6),P(left,s/6)];
+      const test=note(s,k);
+      hits+=polygon(corners,'transparent',`data-cell="${s}${k}" tabindex="${s===1&&k===0?'0':'-1'}" role="button" aria-label="${ord(s)}, ${fret(k)}, ${test.name}${test.oct}"`);
+    }
+  }
+  $('neck').setAttribute('height',Y+H+thick+slope+43);
+  $('neck').innerHTML=art+hits;
+}
+
+
+let lessonId=+get('lesson',0);
+if(!lessons[lessonId])lessonId=0;
+let index=0, mode='names', preview=null, running=false, timer, clock, stopAtEnd=false, startAt=0;
+const lesson=()=>lessons[lessonId], steps=()=>lesson().steps, active=()=>preview||steps()[index];
+const select=(el,state)=>$(el).setAttribute('aria-pressed',state);
+function label(id,caption,content){
+  $(id).setAttribute('aria-label',caption);$(id).title=caption;
+  if(content!==undefined)$(id).innerHTML=content;
+}
+function setSpeed(val){$('speed').value=val;$('bpm').textContent=val+' BPM'}
+const beat=()=>60/Number($('speed').value);
+function sound(n,duration=1.4){
+  $('warning').hidden=guitarSound.play(n.pitches,duration,n.dir);
+}
+function metronome(){
+  if(!tick)return;
+  try{
+    clock??=new (window.AudioContext||window.webkitAudioContext)();
+    if(clock.state==='suspended')clock.resume();
+    const osc=clock.createOscillator(),gain=clock.createGain(),at=clock.currentTime;
+    osc.frequency.value=1150;gain.gain.value=.11;gain.gain.exponentialRampToValueAtTime(.001,at+.04);
+    osc.connect(gain).connect(clock.destination);osc.start();osc.stop(at+.05);
+  }catch{$('warning').hidden=false}
+}
+function player(){label('play',running?t('Pause','暂停'):t('Play','播放'),icon(running?'pause':'play',23))}
+function pause(){
+  running=false;clearTimeout(timer);guitarSound.stop();player();
+}
+function run(){
+  preview=null;running=true;stopAtEnd=false;player();startAt=performance.now();
+  let half=0;
+  function step(){
+    if(!running)return;
+    if(!half){
+      const n=active();
+      sound(n,n.beats*beat());redraw();
+    }
+    const count=steps().slice(0,index).reduce((s,n)=>s+2*n.beats,0)+half;
+    if(count%2===0)metronome();
+    half++;startAt+=beat()*500;
+    timer=setTimeout(()=>{
+      if(half>=active().beats*2){
+        half=0;
+        if(index===steps().length-1&&!loop){stopAtEnd=true;pause();return}
+        index=(index+1)%steps().length;
+      }
+      step();
+    },Math.max(1,startAt-performance.now()));
+  }
+  step();
+}
+function choose(j,listen=true){
+  pause();stopAtEnd=false;preview=null;index=(j+steps().length)%steps().length;
+  redraw();if(listen)sound(active());
+}
+function freePlay(code){
+  pause();stopAtEnd=false;preview=note(+code[0],+code[1]);sound(preview);redraw();
+}
+function switchLesson(j){
+  pause();preview=null;stopAtEnd=false;index=0;lessonId=j;save('lesson',j);
+  if(steps()[0].chord&&mode==='staff')mode='names';
+  setSpeed(j===9||j===10?45:60);
+  if($('panel').open)$('panel').close();
+  render();window.scrollTo({top:0});
+}
+function nav(){
+  let html=`<div class="book"><div class="bookicon">${icon('book',22)}</div><div><strong>${t('Acoustic guitar','木吉他')}</strong><small>${t('Book 1 · Beginner','第一册 · 入门')}</small></div></div>`;
+  const groups={0:t('First notes','基础音符'),6:t('Chords & technique','和弦与技巧'),9:t('Song practice','歌曲练习')};
+  lessons.forEach((l,i)=>{
+    if(groups[i])html+=' <div class="cat">'+groups[i]+'</div>';
+    html+=`<button class="sideitem" data-lesson="${i}" aria-current="${lessonId===i}"><span>${String(i+1).padStart(2,0)}</span>${i===10?t('Power chords','强力和弦'):t(...l.title)}</button>`;
+  });
+  html+=`<div class="cat">${t('Review','复习')}</div><button class="sideitem" data-quiz>${icon('quiz',17)}${t('Note quiz','认音小测')}</button>`;
+  return html;
+}
+function musical(n){return n.name+(n.chord?'':`<sub>${n.oct}</sub>`)}
+function details(n){
+  if(n.chord)return n.positions.map(([s,f,d])=>ord(s)+' '+fret(f)+(d?' '+finger(d):'')).join(', ');
+  return ord(n.s)+' · '+fret(n.f)+' · '+n.name+n.oct;
+}
+function tabSVG(list,width){
+  const dx=(width-50)/list.length;
+  let svg=`<svg aria-hidden="true" viewBox="0 0 ${width} 126" font-size="14" font-weight="540" dominant-baseline="middle" text-anchor="middle">`;
+  for(let s=1;s<=6;s++){
+    const y=13+20*(s-1);
+    svg+=`<path d="M39 ${y}H${width-5}" stroke="#b1b6ab" stroke-width="${.65+s*.13}"/><text x="20" y="${y}" fill="#4d625a">${s===1?'e':tuning[s]}</text>`;
+  }
+  list.forEach((n,j)=>{
+    for(const [s,f] of n.positions){
+      const x=50+(j+.5)*dx,y=13+(s-1)*20;
+      svg+=`<circle cx="${x}" cy="${y}" r="9" fill="#fffefa"/><text x="${x}" y="${y+1}" fill="#173c32">${f}</text>`;
+    }
+  });
+  return svg+'</svg>';
+}
+function caption(n,i){
+  if(lessonId===5)return t(n.beats+' beat'+(n.beats>1?'s':''),n.beats+' 拍');
+  if(n.chord){
+    if(lessonId===6)return chords[n.name][0].replaceAll('x','×');
+    return (n.dir==='down'?'↓ ':'↑ ')+(lessonId===7?['1','2','&','3','4','&'][i%6]:i%4+1)
+  }
+  if(lessonId===9)return i%2?'&':Math.floor(i/2)%4+1;
+  return t('String '+n.s,'第 '+n.s+' 弦');
+}
+function sequence(){
+  const w=Math.max(240,$('sequence').clientWidth-2),len=steps().length;
+  let size=len===16?8:len===12?6:len===10?5:len;
+  const max=Math.max(3,Math.floor((w-(mode==='names'?0:50))/(mode==='names'?(lessonId===6?68:54):39)));
+  if(size>max)size=Math.ceil(size/Math.ceil(size/max));
+  let html='';
+  for(let start=0;start<len;start+=size){
+    const group=steps().slice(start,start+size);
+    const cells=group.map((n,j)=>{
+      const selected=!preview&&index===start+j;
+      const name=n.chord?n.name+', '+details(n):details(n);
+      const content=mode==='names'?`<b>${musical(n)}</b><small>${caption(n,start+j)}</small>`:'';
+      return `<button data-index="${start+j}" aria-current="${selected}" aria-label="${start+j}. ${name}">${content}</button>`;
+    }).join('');
+    if(mode==='names')html+=`<div class="seqrow" style="--n:${size}">${cells}</div>`;
+    else{
+      const sel=preview?-1:index-start;
+      const drawing=mode==='staff'?drawStaff(group,sel,w):tabSVG(group,w);
+      html+=`<div class="score" style="--n:${group.length}">${drawing}<div class="scorebtns">${cells}</div></div>`;
+    }
+  }
+  const focused=document.activeElement?.dataset.index;
+  $('sequence').innerHTML=html;
+  if(focused!==undefined)$('sequence').querySelector('[data-index="'+focused+'"]')?.focus({preventScroll:true});
+}
+function redraw(){
+  const n=active(),which=n.positions[0],fing=which[2];
+  label('pitch',t('Hear ','试听 ')+(n.name+(n.oct??'')),musical(n));
+  if(n.chord){
+    $('position').textContent=(n.dir==='up'?t('Upstroke','上扫'):t('Downstroke','下扫'))+' · '+t('Strings ','第 ')+(n.dir==='up'?n.positions.at(-1)[0]+'–'+which[0]:which[0]+'–'+n.positions.at(-1)[0])+t('',' 弦');
+    $('hand').textContent=t('0 open  ·  × skip  ·  1–4 fingers','0 空弦 · × 不弹 · 1–4 指法');
+  }else{
+    $('position').textContent=ord(n.s)+' · '+fret(n.f);
+    const hand=n.f?finger(fing)+t(' finger',''):t('No finger needed','无需按弦');
+    $('hand').textContent=preview?hand+' · '+t('Free play','自由弹奏'):hand+(lessonId===5?' · '+caption(n,index):'');
+  }
+  $('count').textContent=preview?'—':(index+1)+' / '+steps().length;
+  const focus=document.activeElement?.dataset.cell;
+  drawNeck(n);
+  if(focus)focusCell(focus);
+  sequence();
+}
+function render(){
+  document.documentElement.lang=zh?'zh-CN':'en';
+  document.title=t(...lesson().title)+' · Six Strings';
+  select('en',!zh);select('zh',zh);
+  $('desktop').innerHTML=nav();
+  $('desktop').setAttribute('aria-label',t('Lessons','课程'));
+  $('menu').innerHTML=icon('menu',18)+t('Book 1 · All lessons','第一册 · 全部课程')+icon('down',17);
+  $('lesson').textContent=(lessonId>8?t('Song practice','歌曲练习'):t('Lesson','练习'))+' '+String(lessonId+1).padStart(2,0);
+  $('title').textContent=t(...lesson().title);
+  $('intro').textContent=t(...lesson().intro);
+  $('tip').innerHTML=icon('tip',21)+`<div><strong>${t('Practice tip','练习提示')}</strong>　${t(...lesson().tip)}</div>`;
+  $('credit').innerHTML=t('Independent companion to ','配合使用的独立练习页 · ')+'<a href="https://www.guitarcenter.com/Guitar-Center/Guitar-Center-Lessons-Acoustic-Guitar-Curriculum-Book-1-Book-Online-Audio-1500000033876.gc" target="_blank" rel="noopener noreferrer">'+t('Guitar Center Lessons · Acoustic Guitar Book 1','Guitar Center 木吉他第一册')+'</a>';
+  $('advance').innerHTML=(lessonId===10?t('Take the quiz','开始小测'):t('Next lesson','下一课'))+icon('right',16);
+  const btn=(id,cap,ico)=>label(id,cap,icon(ico,19)+'<span>'+cap+'</span>');
+  btn('chart',t('Note chart','音名表'),'chart');
+  btn('guide',t('Quick guide','入门指南'),'book');
+  btn('tick',t('Click','节拍器'),'click');
+  btn('loop',t('Loop','循环'),'loop');
+  select('loop',loop);select('tick',tick);select('view',tilt);
+  label('view',t('3D view','立体视图'),icon('cube',17)+'3D<span>'+t('view','视图')+'</span>');
+  label('prev',t('Previous step','上一步'),icon('prev',17));label('next',t('Next step','下一步'),icon('next',17));
+  label('backLesson',t('Previous lesson','上一课'),icon('left',17));
+  label('forwardLesson',t('Next lesson','下一课'),icon('right',17));
+  $('backLesson').disabled=lessonId===0;$('forwardLesson').disabled=lessonId===10;
+  $('metro').innerHTML=icon('tempo',18);
+  label('speed',t('Tempo in beats per minute','速度，每分钟拍数'));
+  $('heading').textContent=lessonId===6?t('Chords','和弦'):t('Practice','练习');
+  $('names').textContent=steps()[0].chord?t('Chords','和弦'):t('Notes','音名');
+  $('tab').textContent=t('Tab','六线谱');$('staff').textContent=t('Staff','五线谱');
+  $('staff').hidden=!!steps()[0].chord;
+  for(const id of ['names','staff','tab'])select(id,mode===id);
+  $('formatTip').textContent=mode==='tab'?t('Top line = thinnest string. Numbers show frets. Play 0 open.','最上方是最细的弦。数字表示品位，0 代表空弦。'):mode==='staff'?t('Guitar music is written one octave higher than it sounds.','吉他五线谱的记谱音比实际音高高一个八度。'):'';
+  $('neck').setAttribute('aria-label',t('Fretboard. Use arrow keys to move, Enter to play.','指板。用方向键移动，回车键试听。'));
+  label('close',t('Close','关闭'),icon('close'));
+  $('warning').textContent=t('Audio is unavailable in this browser. The visual exercise still works.','当前浏览器不支持播放声音，仍可跟着画面练习。');
+  player();redraw();
+}
+function focusCell(code){
+  const el=$('neck').querySelector('[data-cell="'+code+'"]');
+  if(!el)return;
+  $('neck').querySelectorAll('[data-cell]').forEach(b=>b.setAttribute('tabindex',b===el?'0':'-1'));
+  el.focus({preventScroll:true});
+}
+$('neck').onkeydown=e=>{
+  const code=e.target.dataset.cell;if(!code)return;
+  if(e.key==='Enter'||e.key===' '){e.preventDefault();freePlay(code);return}
+  const dir={ArrowLeft:-1,ArrowRight:1,ArrowUp:-10,ArrowDown:10}[e.key];
+  if(dir){e.preventDefault();focusCell(String(+code+dir))}
+};
+$('neck').onclick=e=>{const code=e.target.dataset.cell;if(code)freePlay(code)};
+$('play').onclick=()=>{if(running)pause();else{if(stopAtEnd)index=0;run()}};
+$('prev').onclick=()=>choose(index-1);
+$('next').onclick=()=>choose(index+1);
+$('pitch').onclick=()=>{pause();sound(active())};
+$('speed').oninput=e=>setSpeed(e.target.value);
+$('tick').onclick=()=>{tick=!tick;select('tick',tick);if(tick&&!running)metronome()};
+$('loop').onclick=()=>{loop=!loop;select('loop',loop)};
+$('view').onclick=()=>{tilt=!tilt;save('tilt',tilt);select('view',tilt);drawNeck(active())};
+$('backLesson').onclick=()=>switchLesson(lessonId-1);
+$('forwardLesson').onclick=()=>switchLesson(lessonId+1);
+$('advance').onclick=()=>lessonId===10?quiz():switchLesson(lessonId+1);
+for(const id of ['zh','en'])$(id).onclick=()=>{zh=id==='zh';save('zh',zh);render()};
+for(const id of ['names','staff','tab'])$(id).onclick=()=>{mode=id;render()};
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.hasAttribute('data-lesson'))switchLesson(+b.dataset.lesson);
+  if(b.hasAttribute('data-index'))choose(+b.dataset.index);
+  if(b.hasAttribute('data-quiz'))quiz();
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+let lastWidth=0;
+new ResizeObserver(()=>{
+  const w=$('stage').clientWidth;
+  if(w!==lastWidth){lastWidth=w;redraw()}
+}).observe($('stage'));
+
+
+function show(title,content){
+  pause();
+  $('dt').textContent=title;$('content').innerHTML=content;
+  if(!$('panel').open)$('panel').showModal();
+  $('panel').scrollTop=0;
+}
+$('close').onclick=()=>$('panel').close();
+$('panel').onclose=()=>guitarSound.stop();
+$('panel').onclick=e=>{if(e.target===$('panel')&&e.clientX<$('panel').getBoundingClientRect().left)$('panel').close()};
+$('menu').onclick=()=>show(t('Lessons','课程'),nav());
+$('guide').onclick=()=>{
+  const items=[
+    [t('Hold the guitar','持琴与手型'),t('Sit upright with both feet supported. Rest the waist of the guitar on your thigh and tilt the neck slightly up. Keep your shoulders loose and the thumb of your fretting hand behind the neck.','坐直，双脚踩稳。琴身凹处放在大腿上，琴颈略向上抬。双肩放松，按弦手的拇指放在琴颈背后。')],
+    [t('Tune by ear','听音调弦'),t('Choose Open strings and tap the notes one at a time. Match each string to its reference, from thick to thin, E2 A2 D3 G3 B3 E4. Turn the tuning peg a little at a time. Use a tuner if you are unsure of the octave.','打开“认识空弦”，逐个点按音符。从粗到细，把六根弦依次调到 E2、A2、D3、G3、B3、E4。每次只转动弦钮一点点。不确定八度时，请用调音器。')],
+    [t('Find a note','在指板上找音'),t('The thinnest string is 1 at the top of the diagram. String 6 is at the bottom. Tap any fret to hear it, or tap a letter on the left for an open string. Tap a note in the exercise to return to the lesson.','图中最上方是最细的第 1 弦，最下方是第 6 弦。点按任意品位试听，点左侧字母弹空弦。点按练习里的音符即可回到课程。')],
+    [t('Read the numbers','认识数字'),t('On the neck, 1, 2, 3 and 4 mean index, middle, ring and pinky. In tab the numbers are fret positions. A 0 means open and × means skip. Notes stacked in a column sound together. The small digit in E2 tells you the octave.','指板上的 1、2、3、4 分别代表食指、中指、无名指和小指。六线谱上的数字代表品位。0 是空弦，× 是不弹。同一列的数字一起弹。E2 里的小数字表示八度。')],
+    [t('Read the staff','读五线谱'),t('Read from left to right. The five lines from bottom to top are E G B D F. The four spaces spell F A C E. A flat (♭) lowers a note by one fret. A sharp (♯) raises it by one fret.','从左往右读谱。五条线自下而上依次为 E、G、B、D、F。四个间自下而上是 F、A、C、E。降号（♭）降低半音，相当于低一品；升号（♯）升高半音，相当于高一品。')],
+    [t('Practice slowly','慢速练习'),t('At 60 BPM each beat is one second. Turn on the click, loop one exercise and play along. Raise the tempo by five only when every note sounds clear.','每分钟 60 拍时，一拍是一秒。打开节拍器，循环播放一个练习并跟弹。每个音都弹清楚后，再把速度提高 5 拍。')],
+    [t('About this companion','关于本练习页'),t('These independent exercises follow the introductory topics described for Guitar Center Lessons Acoustic Guitar Book 1. The lesson numbers belong to this page. The Sweet Dreams exercises are extra practice.','本页根据 Guitar Center 木吉他第一册公开介绍的入门主题独立编写，课次为本站练习顺序。《Sweet Dreams》是补充练习。')]
+  ];
+  show(t('Quick guide','入门指南'),items.map(([h,p])=>`<h3>${h}</h3><p>${p}</p>`).join(''));
+};
+$('chart').onclick=()=>{
+  let html='<span>'+t('Fret','品')+'</span>';
+  for(let s=6;s>=1;s--)html+=`<span>${t('Str. ','')+s+t('',' 弦')}</span>`;
+  for(let f=0;f<=12;f++){
+    html+='<span>'+f+'</span>';
+    for(let s=6;s>=1;s--){
+      const n=note(s,f);
+      html+=`<button data-s="${s}" data-f="${f}" aria-label="${details(n)}" data-open="${f===0}">${n.name}</button>`;
+    }
+  }
+  show(t('Note chart','音名表'),`<div id="hear" aria-live="polite">${t('Tap a note to hear it. Row 0 is the open string.','点按音名试听。第 0 行是空弦。')}</div><div id="grid">${html}</div>`);
+  $('grid').onclick=e=>{
+    const b=e.target.closest('button');if(!b)return;
+    const n=note(+b.dataset.s,+b.dataset.f);sound(n);
+    $('grid').querySelectorAll('button').forEach(v=>v.setAttribute('aria-pressed',v===b));
+    const a=alt[n.midi%12];
+    $('hear').textContent=details(n)+(a===n.name?'':' / '+a+n.oct)+' · '+(440*2**((n.midi-69)/12)).toFixed(1)+' Hz';
+  };
+};
+function quiz(){
+  const pool=[...tune,...seq('11 13 21 23 32 42 43 52 53 61 63')];
+  const misses=get('review',[]);
+  const sortKey=n=>''+n.s+n.f;
+  const cards=pool.map(n=>[n,Math.random()+(misses.includes(sortKey(n))?1:0)]).sort((a,b)=>b[1]-a[1]).slice(0,5).map(a=>a[0]);
+  let round=0,right=0,missed=false;
+  show(t('Note quiz','认音小测'),'<div id="question"></div>');
+  function ask(){
+    const n=cards[round];missed=false;
+    const answers=['C','D','E','F','G','A','B'];
+    $('question').innerHTML=`<div class="eyebrow">${round+1} / 5</div>
+    <h3>${t('What note is this?','这是哪个音？')}</h3>
+    <p>${ord(n.s)} (${tuning[n.s]}) · ${fret(n.f)}</p>
+    <div class="group" style="flex-wrap:wrap;margin:16px 0">${answers.map(a=>`<button class="sq" data-answer="${a}">${a}</button>`).join('')}</div>
+    <p id="result" role="status"></p>
+    <div class="between"><button id="listen" class="simple">${icon('play',15)}${t('Hear note','试听')}</button><button id="continue" class="simple" disabled>${round===4?t('Results','查看成绩'):t('Next','下一题')}${icon('right',16)}</button></div>`;
+    $('listen').onclick=()=>sound(n);
+    $('question').querySelectorAll('[data-answer]').forEach(b=>b.onclick=()=>{
+      const correct=b.dataset.answer===n.name,key=sortKey(n);
+      const past=new Set(get('review',[]));
+      if(correct){
+        if(!missed){right++;past.delete(key)}
+        b.style.background='#c8e7cd';sound(n);
+        $('result').textContent=t('Correct! ','答对了！')+details(n);
+        $('question').querySelectorAll('[data-answer]').forEach(c=>c.disabled=true);
+        b.style.opacity='1';$('continue').disabled=false;$('continue').focus();
+      }else{
+        missed=true;past.add(key);b.disabled=true;
+        $('result').textContent=t('Try again. Count one semitone for each fret from the open string.','再试一次。从空弦的音开始，每升高一品增加一个半音。');
+      }
+      save('review',[...past]);
+    });
+    $('continue').onclick=()=>{
+      if(++round<5){ask();return}
+      $('question').innerHTML=`<h3>${right} / 5 · ${t('Correct on the first try','首次答对')}</h3>
+      <p>${right===5?t('All five! Try a new set.','全部正确！再练一组吧。'):t('Missed positions will come back in the next round.','下轮优先复习本轮答错的位置。')}</p>
+      <button class="simple" data-quiz>${t('New round','再练一轮')}${icon('right',17)}</button>`;
+    };
+  }
+  ask();
+}
+setSpeed(lessonId>8?45:60);
+render();
+
+
+</script>
+</body>
+</html>
